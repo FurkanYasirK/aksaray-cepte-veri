@@ -3,14 +3,16 @@ name: Veri topla
 # Saatler UTC'dir (Türkiye = UTC+3). GitHub zamanlanmış işleri bazen birkaç dakika geç başlatır.
 on:
   schedule:
-    - cron: "15 5 * * *"   # 08.15: nöbet değişiminden sonra eczaneler
-    - cron: "15 6 * * *"   # 09.15: sabahki çekim başarısız olduysa yedek deneme
-    - cron: "30 21 * * *"  # 00.30: akaryakıt
+    - cron: "15 5 * * *"     # 08.15: nöbet değişiminden sonra eczaneler
+    - cron: "15 6 * * *"     # 09.15: sabahki çekim başarısız olduysa yedek deneme
+    - cron: "30 21 * * *"    # 00.30: akaryakıt (Opet) + LPG (Petrol Ofisi)
+    - cron: "5 4-18 * * *"   # 07.05–21.05 her saat: vefat listesi
+    - cron: "*/30 * * * *"   # yarım saatte bir: MEDAŞ elektrik kesintileri
   workflow_dispatch:
     inputs:
       what:
-        description: "Ne çekilsin? (pharmacies, fuel ya da ikisi)"
-        default: "pharmacies fuel --force"
+        description: "Ne çekilsin? (pharmacies fuel obituaries outages, boş = hepsi)"
+        default: "--force"
 
 permissions:
   contents: write
@@ -35,6 +37,8 @@ jobs:
         run: |
           case "$SCHEDULE" in
             "30 21 * * *") ARGS="fuel" ;;
+            "5 4-18 * * *") ARGS="obituaries" ;;
+            "*/30 * * * *") ARGS="outages" ;;
             "") ARGS="$MANUAL" ;;
             *) ARGS="pharmacies" ;;
           esac
@@ -48,5 +52,6 @@ jobs:
             echo "Değişiklik yok"
           else
             git commit -m "Veri güncellendi"
+            git pull --rebase
             git push
           fi

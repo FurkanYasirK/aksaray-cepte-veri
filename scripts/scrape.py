@@ -1,7 +1,8 @@
 """Aksaray Cepte veri toplayıcı.
 
 GitHub Actions eczaneyi her sabah 08.15'te (nöbet değişiminden sonra),
-akaryakıtı her gece 00.30'da çalıştırır; sonuçları data/*.json olarak yazar.
+akaryakıtı her gece 00.30'da, vefat listesini ve MEDAŞ elektrik kesintilerini
+gün içinde düzenli aralıklarla çalıştırır; sonuçları data/*.json olarak yazar.
 Uygulama bu dosyaları raw.githubusercontent.com üzerinden okur.
 Yalnızca Python standart kütüphanesi kullanılır.
 """
@@ -9,9 +10,11 @@ Yalnızca Python standart kütüphanesi kullanılır.
 from __future__ import annotations
 
 import html
+import http.cookiejar
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -28,6 +31,14 @@ def fetch(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Language": "tr-TR,tr"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8", errors="replace")
+
+
+def fetch_json(url: str, referer: str | None = None):
+    headers = {"User-Agent": UA, "Accept": "application/json"}
+    if referer:
+        headers["Referer"] = referer
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
+        return json.loads(r.read().decode("utf-8", errors="replace"))
 
 
 def now_iso() -> str:
@@ -119,20 +130,184 @@ def fuel() -> dict:
         out.append({"district": tr_title(d.get("districtName", "")), "prices": prices})
     if not out:
         raise RuntimeError("akaryakıt verisi boş")
-    return {"source": "Opet (Aksaray)", "sourceUrl": "https://www.opet.com.tr/akaryakit-fiyatlari", "updatedAt": now_iso(), "items": out}
+    source = "Opet (Aksaray)"
+    try:
+        lpg = lpg_prices()
+        for item in out:
+            price = lpg.get(ascii_key(item["district"]))
+            if price is not None:
+                item["prices"]["LPG"] = price
+        source += "; LPG: Petrol Ofisi"
+    except Exception as e:  # LPG gelmezse benzin/motorin yine yazılsın
+        print(f"LPG HATA: {e}", file=sys.stderr)
+    return {"source": source, "sourceUrl": "https://www.opet.com.tr/akaryakit-fiyatlari", "updatedAt": now_iso(), "items": out}
+
+
+def ascii_key(s: str) -> str:
+    """AĞAÇÖREN / Ağaçören / AGACOREN -> agacoren; Aksaray (il merkezi) -> merkez."""
+    table = str.maketrans("ÇĞİIÖŞÜçğıiöşü", "cgiiosucgiiosu")
+    key = re.sub(r"[^a-z]", "", s.translate(table).lower())
+    return "merkez" if key == "aksaray" else key
+
+
+def lpg_prices() -> dict[str, float]:
+    """Petrol Ofisi Aksaray sayfasındaki otogaz (LPG) fiyatları, ilçe -> TL/lt."""
+    page = fetch("https://www.petrolofisi.com.tr/akaryakit-fiyatlari/aksaray-akaryakit-fiyatlari")
+    header = re.search(r"<thead.*?</thead>", page, re.S)
+    if not header:
+        raise RuntimeError("PO tablo başlığı yok")
+    cols = [clean(c) for c in re.findall(r"<th[^>]*>(.*?)</th>", header.group(0), re.S)]
+    idx = next((i for i, c in enumerate(cols) if "otogaz" in c.lower()), None)
+    if idx is None:
+        raise RuntimeError("PO otogaz sütunu yok")
+    out = {}
+    for row in re.findall(r'<tr class="price-row[^"]*"[^>]*>(.*?)</tr>', page, re.S):
+        cells = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+        if len(cells) <= idx:
+            continue
+        price = re.search(r'with-tax">\s*([\d.,]+)', cells[idx])
+        if price:
+            out[ascii_key(clean(cells[0]))] = float(price.group(1).replace(",", "."))
+    if not out:
+        raise RuntimeError("PO LPG fiyatı bulunamadı")
+    return out
+
+
+# ── Vefat listesi (Aksaray Belediyesi) ──────────────────────────────────────
+
+def tr_date(s: str) -> datetime | None:
+    """'19.12.2026 13:23' ya da '18.12.2026' -> TR saatli datetime."""
+    m = re.match(r"(\d{2})\.(\d{2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?", s.strip())
+    if not m or m.group(3) == "0001":
+        return None
+    d, mo, y, h, mi = m.groups()
+    return datetime(int(y), int(mo), int(d), int(h or 0), int(mi or 0), tzinfo=TR)
+
+
+def obituaries() -> dict:
+    """Son 7 günün vefat listesi. Ölüm sebebi ve cenazeyle ilgilenen kişi bilerek alınmaz."""
+    base = "https://ebelediye.aksaray.bel.tr/VefatEdenler"
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    opener.addheaders = [("User-Agent", UA), ("Accept-Language", "tr-TR,tr")]
+    form = opener.open(f"{base}/Index", timeout=30).read().decode("utf-8", errors="replace")
+    token = re.search(r'name="__RequestVerificationToken" type="hidden" value="([^"]+)"', form)
+    if not token:
+        raise RuntimeError("vefat formu bulunamadı; sayfa yapısı değişmiş olabilir")
+    today = datetime.now(TR)
+    body = urllib.parse.urlencode({
+        "__RequestVerificationToken": token.group(1),
+        "IlkTarih": (today - timedelta(days=7)).strftime("%d.%m.%Y"),
+        "SonTarih": today.strftime("%d.%m.%Y"),
+    }).encode()
+    page = opener.open(f"{base}/VefatEdenleriGoruntule", data=body, timeout=30).read().decode("utf-8", errors="replace")
+    table = re.search(r'id="vefatEdenlerTable".*?</table>', page, re.S)
+    if not table:
+        raise RuntimeError("vefat tablosu bulunamadı")
+    head = [clean(h).lower() for h in re.findall(r"<th[^>]*>(.*?)</th>", table.group(0), re.S)]
+
+    def col(*names: str) -> int | None:
+        return next((i for i, h in enumerate(head) if any(n in h for n in names)), None)
+
+    c = {
+        "name": col("adı"), "surname": col("soyadı"), "father": col("baba"), "birth": col("doğum", "dogum"),
+        "died": col("vefattarihi", "vefat tarihi"), "age": col("yaş"), "burial": col("defin tarihi"),
+        "prayer": col("namaz"), "cemetery": col("mezarlık"),
+    }
+    # "Adı" başlığı "Baba Adı"yla da eşleşmesin diye ilk sütunu sabitle.
+    c["name"] = 0 if head and head[0].startswith("ad") else c["name"]
+    items = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table.group(0), re.S):
+        cells = [clean(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if len(cells) < len(head) - 2:
+            continue
+
+        def get(key: str) -> str:
+            i = c.get(key)
+            return cells[i] if i is not None and i < len(cells) else ""
+
+        name = tr_title(f"{get('name')} {get('surname')}".strip())
+        if not name:
+            continue
+        died = tr_date(get("died"))
+        burial = tr_date(get("burial"))
+        age = re.sub(r"\D", "", get("age"))
+        items.append({
+            "name": name,
+            "father": tr_title(get("father")),
+            "birthPlace": tr_title(get("birth")),
+            "diedOn": died.date().isoformat() if died else None,
+            "age": int(age) if age else None,
+            "burialAt": burial.isoformat(timespec="minutes") if burial and burial.hour else None,
+            "prayer": tr_title(get("prayer")),
+            "cemetery": tr_title(get("cemetery")),
+        })
+    items.sort(key=lambda e: (e["diedOn"] or ""), reverse=True)
+    return {
+        "source": "Aksaray Belediyesi vefat listesi",
+        "sourceUrl": f"{base}/Index",
+        "updatedAt": now_iso(),
+        "items": items,
+    }
+
+
+# ── Elektrik kesintileri (MEDAŞ) ────────────────────────────────────────────
+
+def outages() -> dict:
+    """MEDAŞ kesinti haritasının verisinden Aksaray il sınırındaki planlı ve plansız kesintiler."""
+    url = "https://www.meramedas.com.tr/kesintiler/ajax"
+    data = fetch_json(url, referer="https://www.meramedas.com.tr/kesintiler")
+    items = []
+    for x in data:
+        if "AKSARAY" not in str(x.get("IL_ADI", "")).upper():
+            continue
+        start = tr_date(x.get("KESINTI_BASLAMA_TAR") or "")
+        end = tr_date(x.get("TAHMINI_COZUM_TAR") or "")
+        if not start:
+            continue
+
+        def tidy(v: object) -> str:
+            text = ", ".join(p.strip() for p in str(v or "").split(",") if p.strip() and p.strip() != "MERKEZ")
+            return tr_title(text).replace("Sok./cad.", "Sok.")
+
+        areas = "; ".join(t for t in (tidy(x.get("MAHALLE_ADI")), tidy(x.get("KOY_ADI"))) if t)
+        items.append({
+            "id": str(x.get("OUTAGE_NO", "")),
+            "kind": "elektrik",
+            "planned": x.get("IS_TIPI") == "PLANLI",
+            "district": "Merkez" if str(x.get("ILCE_ADI", "")).upper() == "MERKEZ" else tr_title(str(x.get("ILCE_ADI", ""))),
+            "areas": areas,
+            "streets": tidy(x.get("CSBM_ADI")),
+            "startsAt": start.isoformat(timespec="minutes"),
+            "endsAt": end.isoformat(timespec="minutes") if end else None,
+            "affected": x.get("ETKILENEN_ABONE_SAYISI") or "",
+        })
+    items.sort(key=lambda e: e["startsAt"])
+    return {"source": "MEDAŞ", "sourceUrl": "https://www.meramedas.com.tr/tr/planli-kesintiler.html", "updatedAt": now_iso(), "items": items}
 
 
 def write(name: str, payload: dict) -> None:
+    """Veri değişmediyse ve dosya 6 saatten yeniyse yazmaz (gereksiz commit olmasın)."""
     DATA.mkdir(exist_ok=True)
-    (DATA / f"{name}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    f = DATA / f"{name}.json"
+    if f.exists():
+        try:
+            old = json.loads(f.read_text(encoding="utf-8"))
+            age = datetime.now(TR) - datetime.fromisoformat(old["updatedAt"])
+            if old.get("items") == payload["items"] and age < timedelta(hours=6):
+                print(f"{name}: değişiklik yok, atlandı")
+                return
+        except (KeyError, ValueError):
+            pass
+    f.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{name}: {len(payload['items'])} kayıt")
 
 
 def main(argv: list[str]) -> int:
-    """Kullanım: scrape.py [pharmacies] [fuel] [--force]. Argümansız: ikisi de."""
+    """Kullanım: scrape.py [pharmacies] [fuel] [obituaries] [outages] [--force]. Argümansız: hepsi."""
     force = "--force" in argv
-    names = [a for a in argv if not a.startswith("--")] or ["pharmacies", "fuel"]
-    jobs = {"pharmacies": pharmacies, "fuel": fuel}
+    jobs = {"pharmacies": pharmacies, "fuel": fuel, "obituaries": obituaries, "outages": outages}
+    names = [a for a in argv if not a.startswith("--")] or list(jobs)
     failed = 0
     for name in names:
         if name == "pharmacies" and not force and pharmacies_fresh():

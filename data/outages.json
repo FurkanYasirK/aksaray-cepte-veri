@@ -1,0 +1,29 @@
+{
+ "source": "MEDAŞ",
+ "sourceUrl": "https://www.meramedas.com.tr/tr/planli-kesintiler.html",
+ "updatedAt": "2026-12-18T20:15:09+03:00",
+ "items": [
+  {
+   "id": "4495096",
+   "kind": "elektrik",
+   "planned": false,
+   "district": "Eskil",
+   "areas": "Aydınlık Mah., Köyün Kendisi Mah., Putacı Mah.; Başaran",
+   "streets": "Ali Baba Çiftliği Sok., Başaran Sok., Butacı Yaylası Sok.",
+   "startsAt": "2026-12-18T18:57+03:00",
+   "endsAt": "2026-12-18T19:29+03:00",
+   "affected": "0 - 100"
+  },
+  {
+   "id": "4495248",
+   "kind": "elektrik",
+   "planned": false,
+   "district": "Merkez",
+   "areas": "Aratol Bahçeli Mah., Boğaziçi Mah., Köyün Kendisi Mah., Kurtuluş Mah., Yenimahalle Mah.; Bağlıkaya, Nurgöz",
+   "streets": "1. Sok., 4 Sok., 59. Sok., Ceza Evi Sok., Nurgöz Sok., Nurgöz1 Sok., Ortaköy Sok., Sağlık- Sok.",
+   "startsAt": "2026-12-18T20:03+03:00",
+   "endsAt": null,
+   "affected": "0 - 100"
+  }
+ ]
+}

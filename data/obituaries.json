@@ -1,0 +1,247 @@
+{
+ "source": "Aksaray Belediyesi vefat listesi",
+ "sourceUrl": "https://ebelediye.aksaray.bel.tr/VefatEdenler/Index",
+ "updatedAt": "2026-12-18T20:15:02+03:00",
+ "items": [
+  {
+   "name": "İzzet Salur",
+   "father": "Şammas",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-18",
+   "age": 93,
+   "burialAt": "2026-12-19T13:23+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Bedir Muhtar Mezarlığı / 2 Ada"
+  },
+  {
+   "name": "Bahar Öztürk",
+   "father": "Şeref",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-17",
+   "age": 47,
+   "burialAt": "2026-12-18T13:15+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / Cemiyet Deresi 2 Ada"
+  },
+  {
+   "name": "Aynur Avan",
+   "father": "Mustafa",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-17",
+   "age": 67,
+   "burialAt": "2026-12-17T15:57+03:00",
+   "prayer": "İkindi",
+   "cemetery": "Ervah Kabristanlığı / Cemaat Deresi 2 Ada"
+  },
+  {
+   "name": "Fatik Kav",
+   "father": "İbrahim",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-17",
+   "age": 76,
+   "burialAt": "2026-12-17T13:15+03:00",
+   "prayer": "",
+   "cemetery": "Ervah Kabristanlığı / 2 Ada"
+  },
+  {
+   "name": "Remziye Gümüş",
+   "father": "Şaban",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-16",
+   "age": 63,
+   "burialAt": "2026-12-18T13:20+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / 6 Ada"
+  },
+  {
+   "name": "Veyis Çağdaş",
+   "father": "İsmail",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-15",
+   "age": 80,
+   "burialAt": null,
+   "prayer": "",
+   "cemetery": "Ervah Kabristanlığı / 2 Ada"
+  },
+  {
+   "name": "Lutfi Destebaşı",
+   "father": "Yusuf",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-15",
+   "age": 69,
+   "burialAt": "2026-12-16T13:17+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / 6 Ada"
+  },
+  {
+   "name": "Mehmet Uğur",
+   "father": "Ali",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-15",
+   "age": 88,
+   "burialAt": "2026-12-16T15:50+03:00",
+   "prayer": "İkindi",
+   "cemetery": "Ervah Kabristanlığı / 5 Ada"
+  },
+  {
+   "name": "Mehmet Özkan",
+   "father": "Azmi",
+   "birthPlace": "Ortaköy",
+   "diedOn": "2026-12-14",
+   "age": 66,
+   "burialAt": "2026-12-15T13:10+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / Cemaat Deresi 2 Ada"
+  },
+  {
+   "name": "Keziban Santur",
+   "father": "Şammas",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-14",
+   "age": 88,
+   "burialAt": "2026-12-14T15:50+03:00",
+   "prayer": "İkindi",
+   "cemetery": "Ervah Kabristanlığı / 2 Ada"
+  },
+  {
+   "name": "Afife Perek",
+   "father": "Mustafa Hazım",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-13",
+   "age": 75,
+   "burialAt": "2026-12-15T13:15+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / Cemalettin Aksarayi Türbesi Yanı"
+  },
+  {
+   "name": "İsa Özbek",
+   "father": "İbrahim",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-13",
+   "age": 87,
+   "burialAt": "2026-12-13T13:10+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Yeni Şehir Mezarlığı / S-3 - Yabancı Uyruklu Sıralı Sistem"
+  },
+  {
+   "name": "İsmail Arık",
+   "father": "Hüseyin",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-13",
+   "age": 73,
+   "burialAt": "2026-12-14T13:14+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / Cemiyet Deresi 2 Ada"
+  },
+  {
+   "name": "Aslan Kamil",
+   "father": "Ömer",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-13",
+   "age": 92,
+   "burialAt": "2026-12-14T13:11+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / Cennet Deresi 3 Ada"
+  },
+  {
+   "name": "Gülüzar Emekli",
+   "father": "Yusuf",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-13",
+   "age": 80,
+   "burialAt": "2026-12-14T13:13+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / 2 Ada"
+  },
+  {
+   "name": "Çapan Candan",
+   "father": "Mehmet",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-13",
+   "age": 85,
+   "burialAt": "2026-12-14T15:56+03:00",
+   "prayer": "İkindi",
+   "cemetery": "Ervah Kabristanlığı / Cennet Deresi 4 Ada"
+  },
+  {
+   "name": "Suzan Belgemen",
+   "father": "Hanifi",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-13",
+   "age": 95,
+   "burialAt": "2026-12-13T13:07+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / 6 Ada"
+  },
+  {
+   "name": "Kuddusi Eser",
+   "father": "Nuh",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-13",
+   "age": 83,
+   "burialAt": "2026-12-13T13:10+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / 4 Ada"
+  },
+  {
+   "name": "Elif Kaplan",
+   "father": "Kemallettin Orhan",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-12",
+   "age": 0,
+   "burialAt": "2026-12-13T13:10+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / 6 Ada"
+  },
+  {
+   "name": "Fadime Karataş",
+   "father": "Neşet",
+   "birthPlace": "Şereflikoçhisar",
+   "diedOn": "2026-12-12",
+   "age": 95,
+   "burialAt": "2026-12-12T15:56+03:00",
+   "prayer": "İkindi",
+   "cemetery": "Ervah Kabristanlığı / Badem Deresi 3 Ada"
+  },
+  {
+   "name": "Yaşar Öz",
+   "father": "Seyit Celil",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-11",
+   "age": 73,
+   "burialAt": "2026-12-12T13:02+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Hamidiye Alaca Mezarlığı / Bahçesaray"
+  },
+  {
+   "name": "Cengiz Kalkan",
+   "father": "Osman",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-11",
+   "age": 57,
+   "burialAt": "2026-12-12T15:55+03:00",
+   "prayer": "İkindi",
+   "cemetery": "Ervah Kabristanlığı / 5 Ada"
+  },
+  {
+   "name": "Halime Çıtak",
+   "father": "Mustafa",
+   "birthPlace": "Aksaray",
+   "diedOn": "2026-12-11",
+   "age": 84,
+   "burialAt": "2026-12-12T15:58+03:00",
+   "prayer": "İkindi",
+   "cemetery": "Ervah Kabristanlığı / Cennet Deresi 2 Ada"
+  },
+  {
+   "name": "Türkan Akyüz",
+   "father": "İsmail",
+   "birthPlace": "Şereflikoçhisar",
+   "diedOn": "2026-12-11",
+   "age": 84,
+   "burialAt": "2026-12-12T13:06+03:00",
+   "prayer": "Öğlen",
+   "cemetery": "Ervah Kabristanlığı / Cennet Deresi 2 Ada"
+  }
+ ]
+}
