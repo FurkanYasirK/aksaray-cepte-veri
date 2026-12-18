@@ -1,7 +1,9 @@
 {
  "source": "Habertürk nöbetçi eczaneler",
  "sourceUrl": "https://www.haberturk.com/nobetci-eczaneler/aksaray",
- "updatedAt": "2026-12-18T12:27:21+03:00",
+ "updatedAt": "2026-12-18T12:28:38+03:00",
+ "validFrom": "2026-12-18T08:00:00+03:00",
+ "validUntil": "2026-12-19T08:00:00+03:00",
  "items": [
   {
    "name": "Ahmet Öztürk Eczanesi",

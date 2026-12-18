@@ -1,6 +1,7 @@
 """Aksaray Cepte veri toplayıcı.
 
-GitHub Actions her 30 dakikada bir çalıştırır; sonuçları data/*.json olarak yazar.
+GitHub Actions eczaneyi her sabah 08.15'te (nöbet değişiminden sonra),
+akaryakıtı her gece 00.30'da çalıştırır; sonuçları data/*.json olarak yazar.
 Uygulama bu dosyaları raw.githubusercontent.com üzerinden okur.
 Yalnızca Python standart kütüphanesi kullanılır.
 """
@@ -74,7 +75,31 @@ def pharmacies() -> dict:
         raise RuntimeError("eczane listesi boş geldi; sayfa yapısı değişmiş olabilir")
     # Merkez önce, sonra ilçeler alfabetik.
     items.sort(key=lambda e: (e["district"] != "Merkez", e["district"], e["name"]))
-    return {"source": "Habertürk nöbetçi eczaneler", "sourceUrl": url, "updatedAt": now_iso(), "items": items}
+    now = datetime.now(TR)
+    # Nöbet sabah 08.00'de devredilir: liste ertesi sabah 08.00'e kadar geçerli.
+    start = now.replace(hour=8, minute=0, second=0, microsecond=0)
+    if now < start:
+        start -= timedelta(days=1)
+    return {
+        "source": "Habertürk nöbetçi eczaneler",
+        "sourceUrl": url,
+        "updatedAt": now_iso(),
+        "validFrom": start.isoformat(timespec="seconds"),
+        "validUntil": (start + timedelta(days=1)).isoformat(timespec="seconds"),
+        "items": items,
+    }
+
+
+def pharmacies_fresh() -> bool:
+    """Bugünkü nöbet listesi zaten çekildiyse True (tekrar çekmeye gerek yok)."""
+    f = DATA / "pharmacies.json"
+    if not f.exists():
+        return False
+    try:
+        valid_until = datetime.fromisoformat(json.loads(f.read_text(encoding="utf-8"))["validUntil"])
+    except (KeyError, ValueError):
+        return False
+    return datetime.now(TR) < valid_until
 
 
 def fuel() -> dict:
@@ -103,16 +128,23 @@ def write(name: str, payload: dict) -> None:
     print(f"{name}: {len(payload['items'])} kayıt")
 
 
-def main() -> int:
+def main(argv: list[str]) -> int:
+    """Kullanım: scrape.py [pharmacies] [fuel] [--force]. Argümansız: ikisi de."""
+    force = "--force" in argv
+    names = [a for a in argv if not a.startswith("--")] or ["pharmacies", "fuel"]
+    jobs = {"pharmacies": pharmacies, "fuel": fuel}
     failed = 0
-    for name, job in (("pharmacies", pharmacies), ("fuel", fuel)):
+    for name in names:
+        if name == "pharmacies" and not force and pharmacies_fresh():
+            print("pharmacies: bugünkü nöbet listesi zaten güncel, atlandı")
+            continue
         try:
-            write(name, job())
+            write(name, jobs[name]())
         except Exception as e:  # bir kaynak bozulursa diğerleri yine yazılsın
             failed += 1
             print(f"{name} HATA: {e}", file=sys.stderr)
-    return 1 if failed == 2 else 0
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

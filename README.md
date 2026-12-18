@@ -1,6 +1,6 @@
 # Aksaray Cepte · veri
 
-Aksaray Cepte uygulamasının herkese açık şehir verileri. GitHub Actions her 30 dakikada bir `scripts/scrape.py` dosyasını çalıştırır ve sonuçları `data/` klasörüne yazar.
+Aksaray Cepte uygulamasının herkese açık şehir verileri. GitHub Actions `scripts/scrape.py` dosyasını çalıştırır: nöbetçi eczaneleri her sabah 08.15'te (nöbet değişiminden sonra), akaryakıtı her gece 00.30'da çeker ve `data/` klasörüne yazar.
 
 | Dosya | İçerik | Kaynak |
 |---|---|---|
