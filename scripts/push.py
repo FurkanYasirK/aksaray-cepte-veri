@@ -83,7 +83,7 @@ def send(topic: str, title: str, body: str, link: str = "") -> str:
         topic=topic,
         notification=messaging.Notification(title=title, body=body),
         data={"link": link} if link else {},
-        android=messaging.AndroidConfig(priority="high", notification=messaging.AndroidNotification(channel_id="genel")),
+        android=messaging.AndroidConfig(priority="high"),
         apns=messaging.APNSConfig(payload=messaging.APNSPayload(aps=messaging.Aps(sound="default"))),
     )
     return messaging.send(msg)
