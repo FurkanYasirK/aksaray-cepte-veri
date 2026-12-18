@@ -7,6 +7,7 @@ Aksaray Cepte uygulamasının herkese açık şehir verileri. GitHub Actions `sc
 | `data/pharmacies.json` | Aksaray ve ilçelerinin nöbetçi eczaneleri | Habertürk nöbetçi eczaneler |
 | `data/fuel.json` | İlçelere göre benzin, motorin ve LPG fiyatları | Opet; LPG: Petrol Ofisi |
 | `data/obituaries.json` | Son 7 günün vefat listesi, defin saati ve mezarlık (ölüm sebebi alınmaz) | Aksaray Belediyesi |
+| `data/football.json` | Aksarayspor fikstürü, skorlar ve grup puan durumu | TFF |
 | `data/jobs.json` | Aksaray ilindeki açık iş ilanları (günde iki kez) | İŞKUR |
 | `data/outages.json` | Aksaray ilindeki planlı ve plansız elektrik kesintileri | MEDAŞ kesinti haritası |
 

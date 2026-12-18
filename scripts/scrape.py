@@ -323,6 +323,84 @@ def jobs(max_pages: int = 15) -> dict:
     }
 
 
+# ── Aksarayspor (TFF) ───────────────────────────────────────────────────────
+
+# TFF'nin 2. Lig fikstür sayfası (her iki grup). Sezon ya da lig değişirse bu kimlik güncellenir.
+TFF_LEAGUE_PAGE = "https://www.tff.org/Default.aspx?pageID=976"
+TFF_LEAGUE_NAME = "Nesine 2. Lig Kırmızı Grup"
+TEAM_KEY = "AKSARAY"
+
+
+def team_name(raw: str) -> str:
+    """'68 AKSARAY BELEDİYE SPOR' -> '68 Aksaray Belediye Spor'; şirket ekleri atılır."""
+    name = re.sub(r"\s+(A\.Ş\.|FUTBOL A\.Ş\.|SPOR KULÜBÜ|FUTBOL KULÜBÜ|FUTBOL SK|FK)$", "", raw.strip())
+    return tr_title(name).replace("Spor Kulübü", "").strip()
+
+
+def football() -> dict:
+    raw = urllib.request.urlopen(
+        urllib.request.Request(TFF_LEAGUE_PAGE, headers={"User-Agent": UA}), timeout=40
+    ).read().decode("cp1254", errors="replace")
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", raw, flags=re.S)
+    text = html.unescape(re.sub(r"<[^>]+>", "|", text))
+    text = re.sub(r"\s*\|[\s|]*", "|", text)
+
+    # Puan durumu: iki grup art arda gelir; sıra 1'e dönünce yeni grup başlar.
+    rows = re.findall(r"\|(\d{1,2})\.([^|]+)\|(\d+)\|(\d+)\|(\d+)\|(\d+)\|(\d+)\|(\d+)\|(-?\d+)\|(-?\d+)", text)
+    groups, cur = [], []
+    for r in rows:
+        if r[0] == "1" and cur:
+            groups.append(cur)
+            cur = []
+        cur.append(r)
+    groups.append(cur)
+    group = next((g for g in groups if any(TEAM_KEY in r[1] for r in g)), None)
+    if not group:
+        raise RuntimeError("puan durumunda Aksaray bulunamadı; TFF sayfası değişmiş olabilir")
+    table = [
+        {
+            "pos": int(r[0]), "team": team_name(r[1]), "us": TEAM_KEY in r[1],
+            "played": int(r[2]), "won": int(r[3]), "drawn": int(r[4]), "lost": int(r[5]),
+            "gf": int(r[6]), "ga": int(r[7]), "gd": int(r[8]), "pts": int(r[9]),
+        }
+        for r in group
+    ]
+
+    # Bu haftanın tarihli maçları: "13.12.2026|13:00|EV|2-3|DEPLASMAN|Detaylar"
+    dated = {}
+    for d, t, h, _, a in re.findall(r"(\d{2}\.\d{2}\.\d{4})\|(\d{2}:\d{2})\|([^|]+)\|([^|]*)\|([^|]+)\|Detaylar", text):
+        when = tr_date(f"{d} {t}")
+        if when:
+            dated[(h.strip(), a.strip())] = when.isoformat(timespec="minutes")
+
+    blocks = re.split(r"\|(\d{1,2})\.Hafta\|", text)
+    matches, seen = [], set()
+    for k in range(1, len(blocks) - 1, 2):
+        week = int(blocks[k])
+        for h, score, a in re.findall(r"([^|]+)\|(\d+ - \d+|-)\|([^|]+)", blocks[k + 1]):
+            h, a = h.strip(), a.strip()
+            if TEAM_KEY not in h and TEAM_KEY not in a or (week, h, a) in seen:
+                continue
+            seen.add((week, h, a))
+            hs, as_ = (int(x) for x in score.split(" - ")) if score != "-" else (None, None)
+            matches.append({
+                "week": week, "home": team_name(h), "away": team_name(a),
+                "homeIsUs": TEAM_KEY in h, "homeScore": hs, "awayScore": as_,
+                "kickoff": dated.get((h, a)),
+            })
+    matches.sort(key=lambda m: m["week"])
+    if not matches:
+        raise RuntimeError("Aksaray fikstürü bulunamadı")
+    return {
+        "source": "TFF",
+        "sourceUrl": TFF_LEAGUE_PAGE,
+        "league": TFF_LEAGUE_NAME,
+        "updatedAt": now_iso(),
+        "table": table,
+        "items": matches,
+    }
+
+
 # ── Elektrik kesintileri (MEDAŞ) ────────────────────────────────────────────
 
 def outages() -> dict:
@@ -376,9 +454,9 @@ def write(name: str, payload: dict) -> None:
 
 
 def main(argv: list[str]) -> int:
-    """Kullanım: scrape.py [pharmacies] [fuel] [obituaries] [outages] [jobs] [--force]. Argümansız: hepsi."""
+    """Kullanım: scrape.py [pharmacies] [fuel] [obituaries] [outages] [jobs] [football] [--force]. Argümansız: hepsi."""
     force = "--force" in argv
-    jobs_ = {"pharmacies": pharmacies, "fuel": fuel, "obituaries": obituaries, "outages": outages, "jobs": jobs}
+    jobs_ = {"pharmacies": pharmacies, "fuel": fuel, "obituaries": obituaries, "outages": outages, "jobs": jobs, "football": football}
     names = [a for a in argv if not a.startswith("--")] or list(jobs_)
     failed = 0
     for name in names:
