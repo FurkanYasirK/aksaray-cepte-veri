@@ -8,10 +8,11 @@ on:
     - cron: "30 21 * * *"    # 00.30: akaryakıt (Opet) + LPG (Petrol Ofisi)
     - cron: "5 4-18 * * *"   # 07.05–21.05 her saat: vefat listesi
     - cron: "*/30 * * * *"   # yarım saatte bir: MEDAŞ elektrik kesintileri
+    - cron: "20 6,14 * * *"  # 09.20 ve 17.20: İŞKUR iş ilanları
   workflow_dispatch:
     inputs:
       what:
-        description: "Ne çekilsin? (pharmacies fuel obituaries outages, boş = hepsi)"
+        description: "Ne çekilsin? (pharmacies fuel obituaries outages jobs, boş = hepsi)"
         default: "--force"
 
 permissions:
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,6 +40,7 @@ jobs:
             "30 21 * * *") ARGS="fuel" ;;
             "5 4-18 * * *") ARGS="obituaries" ;;
             "*/30 * * * *") ARGS="outages" ;;
+            "20 6,14 * * *") ARGS="jobs" ;;
             "") ARGS="$MANUAL" ;;
             *) ARGS="pharmacies" ;;
           esac

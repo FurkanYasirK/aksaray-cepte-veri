@@ -251,6 +251,78 @@ def obituaries() -> dict:
     }
 
 
+# ── İş ilanları (İŞKUR açık iş ilanları) ────────────────────────────────────
+
+def jobs(max_pages: int = 15) -> dict:
+    """İŞKUR'un herkese açık ilan aramasında Aksaray ili. ASP.NET formu sayfa sayfa gezilir."""
+    import time
+
+    url = "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx"
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    opener.addheaders = [("User-Agent", UA), ("Accept-Language", "tr-TR,tr")]
+
+    def hidden(page: str) -> dict:
+        form = {}
+        for tag in re.findall(r'<input[^>]*type="hidden"[^>]*>', page):
+            n = re.search(r'name="([^"]+)"', tag)
+            v = re.search(r'value="([^"]*)"', tag)
+            if n:
+                form[n.group(1)] = html.unescape(v.group(1)) if v else ""
+        return form
+
+    def post(page: str, target: str) -> str:
+        form = hidden(page)
+        form.update({"ctl04$ctlIl": "68", "__EVENTTARGET": target, "__EVENTARGUMENT": ""})
+        data = urllib.parse.urlencode(form).encode()
+        return opener.open(url, data=data, timeout=40).read().decode("utf-8", errors="replace")
+
+    page = opener.open(url, timeout=40).read().decode("utf-8", errors="replace")
+    page = post(page, "ctl04$ctlAcikIsPageCommand$CommandItem_Search")
+    total = re.search(r"Toplam Kayıt:\s*(\d+)", page)
+    items, seen = [], set()
+    for n in range(max_pages):
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+            link = re.search(r"PopupJobDetails\(&#39;([^&]+)&#39;", row)
+            title = re.search(r'style="font-weight:bold;">\s*([^<]+)</a>', row)
+            if not (link and title):
+                continue
+            text = clean(re.sub(r'<ul class="dropdown-menu.*?</ul>', "", row, flags=re.S))
+            no = re.search(r"\b(\d{11})\b", text)
+            if not no or no.group(1) in seen:
+                continue
+            seen.add(no.group(1))
+            kind = re.search(r"(Özel|Kamu)\s*/\s*([^/]+?)\s*/\s*([^\d]+?)\s+(\d+)\s+Açık Pozisyon", text)
+            place = re.search(r"Çalışma Yeri:\s*AKSARAY\s*/\s*([^)]+)\)", text)
+            deadline = re.search(r"\d{11}\s+(\d{2}\.\d{2}\.\d{4})", text)
+            district = clean(place.group(1)) if place else "AKSARAY MERKEZ"
+            due = tr_date(deadline.group(1)) if deadline else None
+            items.append({
+                "id": no.group(1),
+                "title": clean(title.group(1)),
+                "sector": kind.group(1) if kind else "",
+                "type": f"{kind.group(2).strip()} · {kind.group(3).strip()}" if kind else "",
+                "positions": int(kind.group(4)) if kind else 1,
+                "district": "Merkez" if "MERKEZ" in district.upper() else tr_title(district),
+                "deadline": due.date().isoformat() if due else None,
+                "url": "https://esube.iskur.gov.tr" + html.unescape(link.group(1)),
+            })
+        if "ctl04$ctlDataPagerDetay$btnNext" not in page or (total and len(items) >= int(total.group(1))):
+            break
+        time.sleep(1)  # İŞKUR sunucusunu yormamak için
+        page = post(page, "ctl04$ctlDataPagerDetay$btnNext")
+    if not items:
+        raise RuntimeError("İŞKUR ilan listesi boş geldi; sayfa yapısı değişmiş olabilir")
+    items.sort(key=lambda e: e["id"], reverse=True)  # ilan numarası büyük = daha yeni
+    return {
+        "source": "İŞKUR açık iş ilanları",
+        "sourceUrl": url,
+        "updatedAt": now_iso(),
+        "total": int(total.group(1)) if total else len(items),
+        "items": items,
+    }
+
+
 # ── Elektrik kesintileri (MEDAŞ) ────────────────────────────────────────────
 
 def outages() -> dict:
@@ -304,17 +376,17 @@ def write(name: str, payload: dict) -> None:
 
 
 def main(argv: list[str]) -> int:
-    """Kullanım: scrape.py [pharmacies] [fuel] [obituaries] [outages] [--force]. Argümansız: hepsi."""
+    """Kullanım: scrape.py [pharmacies] [fuel] [obituaries] [outages] [jobs] [--force]. Argümansız: hepsi."""
     force = "--force" in argv
-    jobs = {"pharmacies": pharmacies, "fuel": fuel, "obituaries": obituaries, "outages": outages}
-    names = [a for a in argv if not a.startswith("--")] or list(jobs)
+    jobs_ = {"pharmacies": pharmacies, "fuel": fuel, "obituaries": obituaries, "outages": outages, "jobs": jobs}
+    names = [a for a in argv if not a.startswith("--")] or list(jobs_)
     failed = 0
     for name in names:
         if name == "pharmacies" and not force and pharmacies_fresh():
             print("pharmacies: bugünkü nöbet listesi zaten güncel, atlandı")
             continue
         try:
-            write(name, jobs[name]())
+            write(name, jobs_[name]())
         except Exception as e:  # bir kaynak bozulursa diğerleri yine yazılsın
             failed += 1
             print(f"{name} HATA: {e}", file=sys.stderr)
