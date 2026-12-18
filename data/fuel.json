@@ -1,0 +1,56 @@
+{
+ "source": "Opet (Aksaray)",
+ "sourceUrl": "https://www.opet.com.tr/akaryakit-fiyatlari",
+ "updatedAt": "2026-12-18T12:26:36+03:00",
+ "items": [
+  {
+   "district": "Ağaçören",
+   "prices": {
+    "Benzin": 76.86,
+    "Motorin": 87.93
+   }
+  },
+  {
+   "district": "Eskil",
+   "prices": {
+    "Benzin": 76.86,
+    "Motorin": 87.93
+   }
+  },
+  {
+   "district": "Gülağaç",
+   "prices": {
+    "Benzin": 76.86,
+    "Motorin": 87.92
+   }
+  },
+  {
+   "district": "Güzelyurt",
+   "prices": {
+    "Benzin": 76.85,
+    "Motorin": 87.92
+   }
+  },
+  {
+   "district": "Merkez",
+   "prices": {
+    "Benzin": 76.85,
+    "Motorin": 87.92
+   }
+  },
+  {
+   "district": "Ortaköy",
+   "prices": {
+    "Benzin": 76.86,
+    "Motorin": 87.93
+   }
+  },
+  {
+   "district": "Sarıyahşi",
+   "prices": {
+    "Benzin": 76.86,
+    "Motorin": 87.93
+   }
+  }
+ ]
+}

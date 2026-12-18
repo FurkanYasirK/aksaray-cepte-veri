@@ -1,0 +1,61 @@
+{
+ "source": "Habertürk nöbetçi eczaneler",
+ "sourceUrl": "https://www.haberturk.com/nobetci-eczaneler/aksaray",
+ "updatedAt": "2026-12-18T12:26:36+03:00",
+ "items": [
+  {
+   "name": "Ahmet Öztürk Eczanesi",
+   "district": "Merkez",
+   "address": "Taşpazar Mahallesi, Ankara Caddesi No:15/A Merkez / Aksaray",
+   "phone": "0 (530) 294-76-68"
+  },
+  {
+   "name": "Aslı Sultan Eczanesi",
+   "district": "Merkez",
+   "address": "Taşpazar Mahallesi, 838 Sokak No:7/2 Merkez / Aksaray",
+   "phone": "0(382)213-66-88"
+  },
+  {
+   "name": "Sevgi Eczanesi",
+   "district": "Merkez",
+   "address": "Çerdiğin Mahallesi, Nevşehir Caddesi No:13/A Merkez / Aksaray",
+   "phone": "0(382)214-24-97"
+  },
+  {
+   "name": "Sağlık Eczanesi",
+   "district": "Ağaçören",
+   "address": "Zafer Mahallesi, Ankara Caddesi No:23 Ağaçören / Aksaray",
+   "phone": "0(382)331-31-65"
+  },
+  {
+   "name": "Eskil Eczanesi",
+   "district": "Eskil",
+   "address": "Merkez Mahallesi, Şehit Recep Bozdağ Caddesi No:6/F Eskil / Aksaray",
+   "phone": "0(382)411-48-48"
+  },
+  {
+   "name": "Cihan Eczanesi",
+   "district": "Gülağaç",
+   "address": "Meydan Mahallesi, Hürriyet Caddesi No:8 Gülağaç Aksaray",
+   "phone": "0(382)431-30-81"
+  },
+  {
+   "name": "Güzelyurt Eczanesi",
+   "district": "Güzelyurt",
+   "address": "Yeni Mahallesi, Hastane Caddesi, Güzelyurt / Aksaray",
+   "phone": "0 (382) 451-26-76"
+  },
+  {
+   "name": "Mutlu Kardeş Eczanesi",
+   "district": "Ortaköy",
+   "address": "İstiklal Mahallesi, İhsan Özmen Bulvarı No: 229/A Ortaköy / Aksaray",
+   "phone": "0(382)351-48-38"
+  },
+  {
+   "name": "Bizim Eczanesi",
+   "district": "Sultanhanı",
+   "address": "İstikamet Mahallesi, Hastane Caddesi, Şifa Sokak No:1/B Sultanhanı / Aksaray",
+   "phone": "0(382)242-30-16"
+  }
+ ]
+}
