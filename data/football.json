@@ -2,7 +2,7 @@
  "source": "TFF",
  "sourceUrl": "https://www.tff.org/Default.aspx?pageID=976",
  "league": "Nesine 2. Lig Kırmızı Grup",
- "updatedAt": "2026-12-18T20:39:57+03:00",
+ "updatedAt": "2026-12-19T17:55:57+03:00",
  "table": [
   {
    "pos": 1,
@@ -21,53 +21,53 @@
    "pos": 2,
    "team": "Muş",
    "us": false,
-   "played": 16,
+   "played": 17,
    "won": 12,
-   "drawn": 2,
+   "drawn": 3,
    "lost": 2,
    "gf": 50,
    "ga": 18,
    "gd": 32,
-   "pts": 38
+   "pts": 39
   },
   {
    "pos": 3,
    "team": "Güzide Gebze",
    "us": false,
-   "played": 16,
-   "won": 11,
+   "played": 17,
+   "won": 12,
    "drawn": 3,
    "lost": 2,
-   "gf": 40,
+   "gf": 43,
    "ga": 20,
-   "gd": 20,
-   "pts": 36
+   "gd": 23,
+   "pts": 39
   },
   {
    "pos": 4,
    "team": "Kızılkaya Tarım Şanlıurfaspor",
    "us": false,
-   "played": 16,
+   "played": 17,
    "won": 10,
-   "drawn": 4,
+   "drawn": 5,
    "lost": 2,
    "gf": 37,
    "ga": 18,
    "gd": 19,
-   "pts": 34
+   "pts": 35
   },
   {
    "pos": 5,
    "team": "Aliağa",
    "us": false,
-   "played": 16,
-   "won": 10,
+   "played": 17,
+   "won": 11,
    "drawn": 2,
    "lost": 4,
-   "gf": 29,
+   "gf": 31,
    "ga": 22,
-   "gd": 7,
-   "pts": 32
+   "gd": 9,
+   "pts": 35
   },
   {
    "pos": 6,
@@ -86,13 +86,13 @@
    "pos": 7,
    "team": "Çorlu Spor 1947",
    "us": false,
-   "played": 16,
+   "played": 17,
    "won": 8,
    "drawn": 3,
-   "lost": 5,
+   "lost": 6,
    "gf": 29,
-   "ga": 25,
-   "gd": 4,
+   "ga": 28,
+   "gd": 1,
    "pts": 27
   },
   {
@@ -123,6 +123,19 @@
   },
   {
    "pos": 10,
+   "team": "68 Aksaray Belediye Spor",
+   "us": true,
+   "played": 17,
+   "won": 7,
+   "drawn": 3,
+   "lost": 7,
+   "gf": 33,
+   "ga": 29,
+   "gd": 4,
+   "pts": 24
+  },
+  {
+   "pos": 11,
    "team": "Ankaraspor",
    "us": false,
    "played": 16,
@@ -135,43 +148,30 @@
    "pts": 22
   },
   {
-   "pos": 11,
-   "team": "68 Aksaray Belediye Spor",
-   "us": true,
-   "played": 16,
-   "won": 6,
-   "drawn": 3,
-   "lost": 7,
-   "gf": 28,
-   "ga": 28,
-   "gd": 0,
-   "pts": 21
-  },
-  {
    "pos": 12,
-   "team": "Menemen",
+   "team": "Somaspor",
    "us": false,
-   "played": 16,
+   "played": 17,
    "won": 5,
    "drawn": 4,
-   "lost": 7,
-   "gf": 18,
-   "ga": 24,
-   "gd": -6,
+   "lost": 8,
+   "gf": 24,
+   "ga": 29,
+   "gd": -5,
    "pts": 19
   },
   {
    "pos": 13,
-   "team": "Somaspor",
+   "team": "Menemen",
    "us": false,
-   "played": 16,
-   "won": 4,
+   "played": 17,
+   "won": 5,
    "drawn": 4,
    "lost": 8,
-   "gf": 20,
+   "gf": 19,
    "ga": 29,
-   "gd": -9,
-   "pts": 16
+   "gd": -10,
+   "pts": 19
   },
   {
    "pos": 14,
@@ -190,13 +190,13 @@
    "pos": 15,
    "team": "Gmg Kastamonuspor",
    "us": false,
-   "played": 16,
+   "played": 17,
    "won": 2,
    "drawn": 2,
-   "lost": 12,
+   "lost": 13,
    "gf": 13,
-   "ga": 54,
-   "gd": -41,
+   "ga": 58,
+   "gd": -45,
    "pts": 5
   },
   {
@@ -216,13 +216,13 @@
    "pos": 17,
    "team": "Hatayspor",
    "us": false,
-   "played": 16,
+   "played": 17,
    "won": 1,
    "drawn": 2,
-   "lost": 13,
+   "lost": 14,
    "gf": 9,
-   "ga": 42,
-   "gd": -33,
+   "ga": 44,
+   "gd": -35,
    "pts": -10
   },
   {
@@ -382,16 +382,16 @@
    "homeIsUs": false,
    "homeScore": 2,
    "awayScore": 3,
-   "kickoff": "2026-12-13T13:00+03:00"
+   "kickoff": null
   },
   {
    "week": 17,
    "home": "68 Aksaray Belediye Spor",
    "away": "Menemen",
    "homeIsUs": true,
-   "homeScore": null,
-   "awayScore": null,
-   "kickoff": null
+   "homeScore": 5,
+   "awayScore": 1,
+   "kickoff": "2026-12-19T13:00+03:00"
   },
   {
    "week": 18,
