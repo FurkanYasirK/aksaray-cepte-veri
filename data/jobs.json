@@ -1,8 +1,8 @@
 {
  "source": "İŞKUR açık iş ilanları",
  "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
- "updatedAt": "2026-12-18T20:32:57+03:00",
- "total": 157,
+ "updatedAt": "2026-12-19T15:40:19+03:00",
+ "total": 154,
  "items": [
   {
    "id": "00009942612",
@@ -745,16 +745,6 @@
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=6IrttSo%2fhjWdsFhwny%2bdtw%3d%3d"
   },
   {
-   "id": "00009923031",
-   "title": "Mutfak Görevlisi",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-18",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=neQV57fWeL9%2bzmenmQq3CQ%3d%3d"
-  },
-  {
    "id": "00009921708",
    "title": "Tercüman (Fransızca)",
    "sector": "Özel",
@@ -1095,16 +1085,6 @@
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=U%2bvR42ex%2b3VHUiZZLuT%2fww%3d%3d"
   },
   {
-   "id": "00009908847",
-   "title": "Gazaltı Kaynakçısı (Mıg-Mag Kaynakçısı)",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 4,
-   "district": "Merkez",
-   "deadline": "2026-12-18",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=mueQVfQfyGyKUXypjWa8Hw%3d%3d"
-  },
-  {
    "id": "00009908835",
    "title": "Süt ve Süt Ürünleri İşlemecisi",
    "sector": "Özel",
@@ -1113,16 +1093,6 @@
    "district": "Merkez",
    "deadline": "2027-02-16",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=8YdEMXkLMXJSlKhTsTgwGw%3d%3d"
-  },
-  {
-   "id": "00009908702",
-   "title": "Akaryakıt Satış Elemanı (Pompacı)",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 3,
-   "district": "Merkez",
-   "deadline": "2026-12-18",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=F6b%2bRMc7UajV3mX60oINzg%3d%3d"
   },
   {
    "id": "00009908606",
