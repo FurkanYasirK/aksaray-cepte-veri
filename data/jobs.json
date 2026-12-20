@@ -1,8 +1,8 @@
 {
  "source": "İŞKUR açık iş ilanları",
  "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
- "updatedAt": "2026-12-19T15:40:19+03:00",
- "total": 154,
+ "updatedAt": "2026-12-20T15:46:42+03:00",
+ "total": 153,
  "items": [
   {
    "id": "00009942612",
@@ -1533,16 +1533,6 @@
    "district": "Merkez",
    "deadline": "2026-12-20",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=xPXNCLOgjLxElEY%2faVlIvw%3d%3d"
-  },
-  {
-   "id": "00009821802",
-   "title": "Kaynakçı",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-19",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=LZ0%2bRdZFz7JuMOOllFQ%2bRQ%3d%3d"
   }
  ]
 }
