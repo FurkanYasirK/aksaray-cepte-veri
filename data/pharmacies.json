@@ -1,33 +1,27 @@
 {
  "source": "Habertürk nöbetçi eczaneler",
  "sourceUrl": "https://www.haberturk.com/nobetci-eczaneler/aksaray",
- "updatedAt": "2026-12-19T13:43:04+03:00",
- "validFrom": "2026-12-19T08:00:00+03:00",
- "validUntil": "2026-12-20T08:00:00+03:00",
+ "updatedAt": "2026-12-20T13:46:17+03:00",
+ "validFrom": "2026-12-20T08:00:00+03:00",
+ "validUntil": "2026-12-21T08:00:00+03:00",
  "items": [
   {
-   "name": "Anadolu Eczanesi",
+   "name": "Altınsoy Eczanesi",
    "district": "Merkez",
-   "address": "Yavuz Sultan Selim Mahallesi, 10.Cadde No:174/A Merkez / Aksaray",
-   "phone": "0(382)217-15-00"
+   "address": "Pınar Mahallesi, 4014 Sokak No:49 Merkez / Aksaray",
+   "phone": "0(382)217-07-03"
   },
   {
-   "name": "Derman Eczanesi",
+   "name": "Yeni Mutlu Eczanesi",
    "district": "Merkez",
-   "address": "Çerdiğin Mahallesi, Hashas Caddesi, No:14/A Merkez / Aksaray",
-   "phone": "0(382)212-00-11"
+   "address": "Paşacık Mahallesi, 1670 Sokak No:16 Merkez / Aksaray",
+   "phone": "0(382)215-62-13"
   },
   {
-   "name": "Derya Eczanesi",
+   "name": "Şifa Eczanesi",
    "district": "Merkez",
-   "address": "Ankara Caddesi, No:11/C Merkez / Aksaray",
-   "phone": "0 (382) 213-19-42"
-  },
-  {
-   "name": "Yılmaz Eczanesi",
-   "district": "Merkez",
-   "address": "Zincirli Mahallesi, 44. Caddesi, No:61 / A Merkez / Aksaray",
-   "phone": "0(382)213-12-62"
+   "address": "Taşpazar Mahallesi, 807 Nolu Sok No:12/C Merkez / Aksaray",
+   "phone": "0(382)217-00-50"
   },
   {
    "name": "Sağlık Eczanesi",
@@ -48,16 +42,16 @@
    "phone": "0(382)431-21-55"
   },
   {
-   "name": "Kara Eczanesi",
+   "name": "Güzelyurt Eczanesi",
    "district": "Güzelyurt",
-   "address": "Yukarı Mahallesi, Prof.Dr.Necdet Sağlam Caddesi No:28/B Güzelyurt / Aksaray",
-   "phone": "0(552)812-09-73"
+   "address": "Yeni Mahallesi, Hastane Caddesi, Güzelyurt / Aksaray",
+   "phone": "0 (382) 451-26-76"
   },
   {
-   "name": "Yaşar Eczanesi",
+   "name": "Yıldırım Eczanesi",
    "district": "Ortaköy",
-   "address": "İstiklal Mahallesi, Şehit Mesut Çiftçi Caddesi, No:76/A Ortaköy / Aksaray",
-   "phone": "0(382)351-84-67"
+   "address": "Zafer Mahallesi Şehit Erdem Kapan Caddesi Ortaköy / Aksaray",
+   "phone": "0(382)351-53-52"
   },
   {
    "name": "Bizim Eczanesi",
