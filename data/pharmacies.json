@@ -1,63 +1,63 @@
 {
  "source": "Habertürk nöbetçi eczaneler",
  "sourceUrl": "https://www.haberturk.com/nobetci-eczaneler/aksaray",
- "updatedAt": "2026-12-22T15:37:26+03:00",
- "validFrom": "2026-12-22T08:00:00+03:00",
- "validUntil": "2026-12-23T08:00:00+03:00",
+ "updatedAt": "2026-12-23T15:14:39+03:00",
+ "validFrom": "2026-12-23T08:00:00+03:00",
+ "validUntil": "2026-12-24T08:00:00+03:00",
  "items": [
   {
-   "name": "Anadolu Eczanesi",
+   "name": "Adalet Eczanesi",
    "district": "Merkez",
-   "address": "Yavuz Sultan Selim Mahallesi, 10.Cadde No:174/A Merkez / Aksaray",
-   "phone": "0(382)217-15-00"
+   "address": "Tacin Mahallesi, 105.Cadde No:33/B Merkez / Aksaray",
+   "phone": "0(382)212-76-05"
   },
   {
-   "name": "Deva Eczanesi",
+   "name": "Sertdemir Eczanesi",
    "district": "Merkez",
-   "address": "4 Nolu Hükümet Caddesi, No:4/A Merkez / Aksaray",
-   "phone": "0(382)213-15-97"
+   "address": "Çerdiğin Mahallesi, 28/ Hacı Ali Paşa Caddesi, No:9/B Merkez / Aksaray",
+   "phone": "0(382)213-98-08"
   },
   {
-   "name": "Üçler Eczanesi",
+   "name": "Yeni Mutlu Eczanesi",
    "district": "Merkez",
-   "address": "Büyük Bölcek Mahallesi, 2402 Sokak No:1/1 Merkez / Aksaray",
-   "phone": "0(382)216-18-18"
+   "address": "Paşacık Mahallesi, 1670 Sokak No:16 Merkez / Aksaray",
+   "phone": "0(382)215-62-13"
   },
   {
-   "name": "Yeni Ağaçören Eczanesi",
+   "name": "Sağlık Eczanesi",
    "district": "Ağaçören",
-   "address": "Zafer Mahallesi, Ankara Caddesi No:68/A Ağaçören / Aksaray",
-   "phone": "0(382)331-23-23"
+   "address": "Zafer Mahallesi, Ankara Caddesi No:23 Ağaçören / Aksaray",
+   "phone": "0(382)331-31-65"
   },
   {
-   "name": "Dinler Eczanesi",
+   "name": "Akyol Eczanesi",
    "district": "Eskil",
-   "address": "Merkez Mahallesi, Prof.Dr.Necmettin Erbakan Caddesi No:6/19 Eskil / Aksaray",
-   "phone": "0 (501) 555-95-95"
+   "address": "Merkez Mahallesi, Atatürk Caddesi, No:13 Eskil / Aksaray",
+   "phone": "0(382)411-42-83"
   },
   {
-   "name": "Toprak Eczanesi",
+   "name": "Feza Eczanesi",
    "district": "Gülağaç",
-   "address": "Meydan Mahallesi, Hürriyet Caddesi No:11/C Gülağaç / Aksaray",
-   "phone": "0(382)431-21-55"
+   "address": "Meydan Mahallesi, Hürriyet Caddesi No:22 Gülağaç / Aksaray",
+   "phone": "0(382)431-25-57"
   },
   {
-   "name": "Güzelyurt Eczanesi",
+   "name": "Kara Eczanesi",
    "district": "Güzelyurt",
-   "address": "Yeni Mahallesi, Hastane Caddesi, Güzelyurt / Aksaray",
-   "phone": "0 (382) 451-26-76"
+   "address": "Yukarı Mahallesi, Prof.Dr.Necdet Sağlam Caddesi No:28/B Güzelyurt / Aksaray",
+   "phone": "0(552)812-09-73"
   },
   {
-   "name": "İnceli Eczanesi",
+   "name": "Sağlık Eczanesi",
    "district": "Ortaköy",
-   "address": "Zafer Mahallesi Hastane Sokak, 1/5 Ortaköy / Aksaray",
-   "phone": "0(382)351-24-23"
+   "address": "Zafer Mahallesi, 4005 Sokak No:3 Ortaköy / Aksaray",
+   "phone": "0 (382) 351-45-46"
   },
   {
-   "name": "Umut Eczanesi",
+   "name": "Ayşegül Eczanesi",
    "district": "Sultanhanı",
-   "address": "İstikamet Mahallesi, Hastane Caddesi, Şifa Sokak No.4 Sultanhanı / Aksaray",
-   "phone": "0(382)242-33-43"
+   "address": "Türkistan Mahallesi, Reis Ali Solak Sokak No:2/B Sultanhanı / Aksaray",
+   "phone": "0 (382) 502-04-00"
   }
  ]
 }
