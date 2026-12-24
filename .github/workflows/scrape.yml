@@ -3,19 +3,17 @@ name: Veri topla
 # Saatler UTC'dir (Türkiye = UTC+3). GitHub zamanlanmış işleri bazen birkaç dakika geç başlatır.
 on:
   schedule:
-    - cron: "15 5 * * *"     # 08.15: nöbet değişiminden sonra eczaneler
-    - cron: "15 6 * * *"     # 09.15: sabahki çekim başarısız olduysa yedek deneme
+    - cron: "15 5 * * *"     # 08.15: nöbetçi eczaneler (bugün + sonraki 4 gün)
+    - cron: "15 15 * * *"    # 18.15: nöbet değişikliklerini yakalamak için ikinci çekim
     - cron: "30 21 * * *"    # 00.30: akaryakıt (Opet) + LPG (Petrol Ofisi)
-    - cron: "5 4-18 * * *"   # 07.05–21.05 her saat: vefat listesi
-    - cron: "15 * * * *"     # saatte bir: MEDAŞ elektrik kesintileri
     - cron: "30 6 * * *"     # 09.30: İŞKUR iş ilanları
     - cron: "0 14 * * *"     # 17.00: İŞKUR iş ilanları
     - cron: "0 9,16 * * *"   # 12.00 ve 19.00: Aksarayspor fikstür ve puan durumu (TFF)
   workflow_dispatch:
     inputs:
       what:
-        description: "Ne çekilsin? (pharmacies fuel obituaries outages jobs football, boş = hepsi)"
-        default: "--force"
+        description: "Ne çekilsin? (pharmacies fuel jobs football, boş = hepsi)"
+        default: ""
 
 permissions:
   contents: write
@@ -27,7 +25,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,8 +38,6 @@ jobs:
         run: |
           case "$SCHEDULE" in
             "30 21 * * *") ARGS="fuel" ;;
-            "5 4-18 * * *") ARGS="obituaries" ;;
-            "15 * * * *") ARGS="outages" ;;
             "30 6 * * *"|"0 14 * * *") ARGS="jobs" ;;
             "0 9,16 * * *") ARGS="football" ;;
             "") ARGS="$MANUAL" ;;

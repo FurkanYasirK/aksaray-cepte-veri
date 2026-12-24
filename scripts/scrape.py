@@ -1,9 +1,9 @@
 """Aksaray Cepte veri toplayıcı.
 
-GitHub Actions eczaneyi her sabah 08.15'te (nöbet değişiminden sonra),
-akaryakıtı her gece 00.30'da, vefat listesini ve MEDAŞ elektrik kesintilerini
-gün içinde düzenli aralıklarla çalıştırır; sonuçları data/*.json olarak yazar.
-Uygulama bu dosyaları raw.githubusercontent.com üzerinden okur.
+GitHub Actions'ta zamanlanmış çalışır (.github/workflows/scrape.yml) ve sonuçları
+data/*.json olarak yazar. Uygulama bu dosyaları raw.githubusercontent.com üzerinden okur.
+MEDAŞ kesintileri ve belediye vefat listesi burada yok: o siteler GitHub'ın
+sunucularına yanıt vermiyor, uygulama onları doğrudan telefondan çeker.
 Yalnızca Python standart kütüphanesi kullanılır.
 """
 
@@ -14,6 +14,7 @@ import http.cookiejar
 import json
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -33,14 +34,6 @@ def fetch(url: str) -> str:
         return r.read().decode("utf-8", errors="replace")
 
 
-def fetch_json(url: str, referer: str | None = None):
-    headers = {"User-Agent": UA, "Accept": "application/json"}
-    if referer:
-        headers["Referer"] = referer
-    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
-        return json.loads(r.read().decode("utf-8", errors="replace"))
-
-
 def now_iso() -> str:
     return datetime.now(TR).isoformat(timespec="seconds")
 
@@ -57,60 +50,77 @@ def tr_title(s: str) -> str:
     return " ".join(w[:1].replace("i", "İ").replace("ı", "I").upper() + w[1:] for w in lower.split())
 
 
-def pharmacies() -> dict:
-    url = "https://www.haberturk.com/nobetci-eczaneler/aksaray"
-    page = fetch(url)
-    items, seen = [], set()
-    for li in re.findall(r"<li class=\"overflow-hidden[^\"]*\">(.*?)</li>", page, re.S):
-        loc = re.search(r"text-gray-500[^>]*>(.*?)</p>", li, re.S)
-        name = re.search(r"font-bold\">([^<]*Eczanesi[^<]*)</p>", li, re.S)
-        addr = re.search(r"Adres:\s*</span>(.*?)</p>", li, re.S)
-        tel = re.search(r"Telefon:\s*</span>(.*?)</p>", li, re.S)
-        if not (loc and name):
-            continue
-        district = clean(loc.group(1)).split("/")[-1].strip() or "Merkez"
-        if district.lower() == "aksaray":
-            district = "Merkez"
-        entry = {
-            "name": clean(name.group(1)),
-            "district": district,
-            "address": clean(addr.group(1)) if addr else "",
-            "phone": clean(tel.group(1)) if tel else "",
-        }
-        key = (entry["name"], entry["phone"])
-        if key in seen:
-            continue
-        seen.add(key)
-        items.append(entry)
-    if not items:
-        raise RuntimeError("eczane listesi boş geldi; sayfa yapısı değişmiş olabilir")
-    # Merkez önce, sonra ilçeler alfabetik.
-    items.sort(key=lambda e: (e["district"] != "Merkez", e["district"], e["name"]))
-    now = datetime.now(TR)
-    # Nöbet sabah 08.00'de devredilir: liste ertesi sabah 08.00'e kadar geçerli.
+PHARMACY_URL = "https://www.aksarayeo.org.tr/nobetci-eczaneler"
+PHARMACY_DAYS = 5
+# Oda Kırşehir'i de kapsar; yalnızca Aksaray'ın ilçeleri alınır.
+PHARMACY_DISTRICTS = {
+    "MERKEZ/AKSARAY": "Merkez", "AĞAÇÖREN": "Ağaçören", "ESKİL": "Eskil", "GÜLAĞAÇ": "Gülağaç",
+    "GÜZELYURT": "Güzelyurt", "ORTAKÖY": "Ortaköy", "SULTANHANI": "Sultanhanı",
+    "SARIYAHŞİ": "Sarıyahşi",
+}
+
+
+def duty_day(now: datetime) -> datetime:
+    """Nöbet sabah 08.00'de devredilir: 08.00'den önce hâlâ dünkü nöbet geçerlidir."""
     start = now.replace(hour=8, minute=0, second=0, microsecond=0)
-    if now < start:
-        start -= timedelta(days=1)
+    return start if now >= start else start - timedelta(days=1)
+
+
+def parse_pharmacies(page: str) -> dict[str, list[dict]]:
+    """Eczacı Odası sorgu sonucu -> {"2026-12-25": [eczaneler]}. Her kayıt kendi tarihini taşır."""
+    days: dict[str, list[dict]] = {}
+    for block in re.split(r"<h5[^>]*>", page)[1:]:
+        text = clean(block)
+        m = re.match(r"(.+?)\s+(\d{2})\.(\d{2})\.(\d{4})\s*/\s*(.+)", text)
+        name = re.search(r"<strong>(.*?)</strong>", block, re.S)
+        if not (m and name):
+            continue
+        # "24.12.2026 / MERKEZ/AKSARAY" satırından sonra adres, sonra telefon bağlantısı gelir.
+        district = next((v for k, v in PHARMACY_DISTRICTS.items() if m.group(5).startswith(k)), None)
+        if district is None:
+            continue
+        rest = m.group(5)[len(next(k for k in PHARMACY_DISTRICTS if m.group(5).startswith(k))):]
+        tel = re.search(r'href="tel:([^"]*)"', block)
+        phone = re.sub(r"\D", "", tel.group(1)) if tel else ""
+        if len(phone) == 10:
+            phone = "0" + phone
+        address = rest.split("Eczaneyi haritada")[0]
+        address = re.sub(r"\s*\d{10,11}\s*$", "", address.strip()).strip()
+        geo = re.search(r"maps\?q=(-?\d+\.\d+),(-?\d+\.\d+)", block)
+        day = f"{m.group(4)}-{m.group(3)}-{m.group(2)}"
+        entry = {"name": tr_title(clean(name.group(1))), "district": district, "address": address, "phone": phone}
+        if geo:
+            entry["lat"], entry["lon"] = float(geo.group(1)), float(geo.group(2))
+        if entry not in days.setdefault(day, []):
+            days[day].append(entry)
+    for items in days.values():
+        items.sort(key=lambda e: (e["district"] != "Merkez", e["district"], e["name"]))
+    return days
+
+
+def pharmacies() -> dict:
+    """Bugünün ve sonraki günlerin nöbet listesi; GitHub geç çalışsa da günün listesi elde olur."""
+    start = duty_day(datetime.now(TR))
+    body = urllib.parse.urlencode({
+        "tarih1": start.date().isoformat(),
+        "tarih2": (start + timedelta(days=PHARMACY_DAYS - 1)).date().isoformat(),
+        "ilce": "", "gnr": "ARA",
+    }).encode()
+    req = urllib.request.Request(PHARMACY_URL, data=body, headers={"User-Agent": "AksarayCepte/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        days = parse_pharmacies(r.read().decode("utf-8", errors="replace"))
+    items = days.get(start.date().isoformat())
+    if not items or not any(e["district"] == "Merkez" for e in items):
+        raise RuntimeError("bugünün nöbet listesi gelmedi; sayfa yapısı değişmiş olabilir")
     return {
-        "source": "Habertürk nöbetçi eczaneler",
-        "sourceUrl": url,
+        "source": "Aksaray Eczacı Odası",
+        "sourceUrl": PHARMACY_URL,
         "updatedAt": now_iso(),
         "validFrom": start.isoformat(timespec="seconds"),
         "validUntil": (start + timedelta(days=1)).isoformat(timespec="seconds"),
         "items": items,
+        "days": days,
     }
-
-
-def pharmacies_fresh() -> bool:
-    """Bugünkü nöbet listesi zaten çekildiyse True (tekrar çekmeye gerek yok)."""
-    f = DATA / "pharmacies.json"
-    if not f.exists():
-        return False
-    try:
-        valid_until = datetime.fromisoformat(json.loads(f.read_text(encoding="utf-8"))["validUntil"])
-    except (KeyError, ValueError):
-        return False
-    return datetime.now(TR) < valid_until
 
 
 def fuel() -> dict:
@@ -173,8 +183,6 @@ def lpg_prices() -> dict[str, float]:
     return out
 
 
-# ── Vefat listesi (Aksaray Belediyesi) ──────────────────────────────────────
-
 def tr_date(s: str) -> datetime | None:
     """'19.12.2026 13:23' ya da '18.12.2026' -> TR saatli datetime."""
     m = re.match(r"(\d{2})\.(\d{2})\.(\d{4})(?:\s+(\d{1,2}):(\d{2}))?", s.strip())
@@ -184,79 +192,10 @@ def tr_date(s: str) -> datetime | None:
     return datetime(int(y), int(mo), int(d), int(h or 0), int(mi or 0), tzinfo=TR)
 
 
-def obituaries() -> dict:
-    """Son 7 günün vefat listesi. Ölüm sebebi ve cenazeyle ilgilenen kişi bilerek alınmaz."""
-    base = "https://ebelediye.aksaray.bel.tr/VefatEdenler"
-    jar = http.cookiejar.CookieJar()
-    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
-    opener.addheaders = [("User-Agent", UA), ("Accept-Language", "tr-TR,tr")]
-    form = opener.open(f"{base}/Index", timeout=30).read().decode("utf-8", errors="replace")
-    token = re.search(r'name="__RequestVerificationToken" type="hidden" value="([^"]+)"', form)
-    if not token:
-        raise RuntimeError("vefat formu bulunamadı; sayfa yapısı değişmiş olabilir")
-    today = datetime.now(TR)
-    body = urllib.parse.urlencode({
-        "__RequestVerificationToken": token.group(1),
-        "IlkTarih": (today - timedelta(days=7)).strftime("%d.%m.%Y"),
-        "SonTarih": today.strftime("%d.%m.%Y"),
-    }).encode()
-    page = opener.open(f"{base}/VefatEdenleriGoruntule", data=body, timeout=30).read().decode("utf-8", errors="replace")
-    table = re.search(r'id="vefatEdenlerTable".*?</table>', page, re.S)
-    if not table:
-        raise RuntimeError("vefat tablosu bulunamadı")
-    head = [clean(h).lower() for h in re.findall(r"<th[^>]*>(.*?)</th>", table.group(0), re.S)]
-
-    def col(*names: str) -> int | None:
-        return next((i for i, h in enumerate(head) if any(n in h for n in names)), None)
-
-    c = {
-        "name": col("adı"), "surname": col("soyadı"), "father": col("baba"), "birth": col("doğum", "dogum"),
-        "died": col("vefattarihi", "vefat tarihi"), "age": col("yaş"), "burial": col("defin tarihi"),
-        "prayer": col("namaz"), "cemetery": col("mezarlık"),
-    }
-    # "Adı" başlığı "Baba Adı"yla da eşleşmesin diye ilk sütunu sabitle.
-    c["name"] = 0 if head and head[0].startswith("ad") else c["name"]
-    items = []
-    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", table.group(0), re.S):
-        cells = [clean(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
-        if len(cells) < len(head) - 2:
-            continue
-
-        def get(key: str) -> str:
-            i = c.get(key)
-            return cells[i] if i is not None and i < len(cells) else ""
-
-        name = tr_title(f"{get('name')} {get('surname')}".strip())
-        if not name:
-            continue
-        died = tr_date(get("died"))
-        burial = tr_date(get("burial"))
-        age = re.sub(r"\D", "", get("age"))
-        items.append({
-            "name": name,
-            "father": tr_title(get("father")),
-            "birthPlace": tr_title(get("birth")),
-            "diedOn": died.date().isoformat() if died else None,
-            "age": int(age) if age else None,
-            "burialAt": burial.isoformat(timespec="minutes") if burial and burial.hour else None,
-            "prayer": tr_title(get("prayer")),
-            "cemetery": tr_title(get("cemetery")),
-        })
-    items.sort(key=lambda e: (e["diedOn"] or ""), reverse=True)
-    return {
-        "source": "Aksaray Belediyesi vefat listesi",
-        "sourceUrl": f"{base}/Index",
-        "updatedAt": now_iso(),
-        "items": items,
-    }
-
-
 # ── İş ilanları (İŞKUR açık iş ilanları) ────────────────────────────────────
 
 def jobs(max_pages: int = 15) -> dict:
     """İŞKUR'un herkese açık ilan aramasında Aksaray ili. ASP.NET formu sayfa sayfa gezilir."""
-    import time
-
     url = "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx"
     jar = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
@@ -401,41 +340,6 @@ def football() -> dict:
     }
 
 
-# ── Elektrik kesintileri (MEDAŞ) ────────────────────────────────────────────
-
-def outages() -> dict:
-    """MEDAŞ kesinti haritasının verisinden Aksaray il sınırındaki planlı ve plansız kesintiler."""
-    url = "https://www.meramedas.com.tr/kesintiler/ajax"
-    data = fetch_json(url, referer="https://www.meramedas.com.tr/kesintiler")
-    items = []
-    for x in data:
-        if "AKSARAY" not in str(x.get("IL_ADI", "")).upper():
-            continue
-        start = tr_date(x.get("KESINTI_BASLAMA_TAR") or "")
-        end = tr_date(x.get("TAHMINI_COZUM_TAR") or "")
-        if not start:
-            continue
-
-        def tidy(v: object) -> str:
-            text = ", ".join(p.strip() for p in str(v or "").split(",") if p.strip() and p.strip() != "MERKEZ")
-            return tr_title(text).replace("Sok./cad.", "Sok.")
-
-        areas = "; ".join(t for t in (tidy(x.get("MAHALLE_ADI")), tidy(x.get("KOY_ADI"))) if t)
-        items.append({
-            "id": str(x.get("OUTAGE_NO", "")),
-            "kind": "elektrik",
-            "planned": x.get("IS_TIPI") == "PLANLI",
-            "district": "Merkez" if str(x.get("ILCE_ADI", "")).upper() == "MERKEZ" else tr_title(str(x.get("ILCE_ADI", ""))),
-            "areas": areas,
-            "streets": tidy(x.get("CSBM_ADI")),
-            "startsAt": start.isoformat(timespec="minutes"),
-            "endsAt": end.isoformat(timespec="minutes") if end else None,
-            "affected": x.get("ETKILENEN_ABONE_SAYISI") or "",
-        })
-    items.sort(key=lambda e: e["startsAt"])
-    return {"source": "MEDAŞ", "sourceUrl": "https://www.meramedas.com.tr/tr/planli-kesintiler.html", "updatedAt": now_iso(), "items": items}
-
-
 def write(name: str, payload: dict) -> None:
     """Veri değişmediyse ve dosya 6 saatten yeniyse yazmaz (gereksiz commit olmasın)."""
     DATA.mkdir(exist_ok=True)
@@ -444,7 +348,7 @@ def write(name: str, payload: dict) -> None:
         try:
             old = json.loads(f.read_text(encoding="utf-8"))
             age = datetime.now(TR) - datetime.fromisoformat(old["updatedAt"])
-            if old.get("items") == payload["items"] and age < timedelta(hours=6):
+            if all(old.get(k) == payload.get(k) for k in ("items", "days")) and age < timedelta(hours=6):
                 print(f"{name}: değişiklik yok, atlandı")
                 return
         except (KeyError, ValueError):
@@ -453,21 +357,41 @@ def write(name: str, payload: dict) -> None:
     print(f"{name}: {len(payload['items'])} kayıt")
 
 
+def with_retry(fn, waits: tuple[int, ...] = (20, 60)):
+    """İŞKUR gibi ara sıra bağlantıyı koparan kaynaklar için baştan dener."""
+    for wait in waits:
+        try:
+            return fn()
+        except Exception as e:
+            print(f"{fn.__name__}: {e}; {wait} sn sonra yeniden denenecek", file=sys.stderr)
+            time.sleep(wait)
+    return fn()
+
+
+def recent(name: str, limit: timedelta = timedelta(hours=36)) -> bool:
+    """Eldeki dosya hâlâ kullanılabilir tazelikte mi?"""
+    try:
+        old = json.loads((DATA / f"{name}.json").read_text(encoding="utf-8"))
+        return datetime.now(TR) - datetime.fromisoformat(old["updatedAt"]) < limit
+    except (OSError, KeyError, ValueError):
+        return False
+
+
 def main(argv: list[str]) -> int:
-    """Kullanım: scrape.py [pharmacies] [fuel] [obituaries] [outages] [jobs] [football] [--force]. Argümansız: hepsi."""
-    force = "--force" in argv
-    jobs_ = {"pharmacies": pharmacies, "fuel": fuel, "obituaries": obituaries, "outages": outages, "jobs": jobs, "football": football}
-    names = [a for a in argv if not a.startswith("--")] or list(jobs_)
+    """Kullanım: scrape.py [pharmacies] [fuel] [jobs] [football]. Argümansız: hepsi."""
+    jobs_ = {"pharmacies": pharmacies, "fuel": fuel, "jobs": jobs, "football": football}
+    names = argv or list(jobs_)
     failed = 0
     for name in names:
-        if name == "pharmacies" and not force and pharmacies_fresh():
-            print("pharmacies: bugünkü nöbet listesi zaten güncel, atlandı")
-            continue
         try:
-            write(name, jobs_[name]())
+            write(name, with_retry(jobs_[name]))
         except Exception as e:  # bir kaynak bozulursa diğerleri yine yazılsın
-            failed += 1
-            print(f"{name} HATA: {e}", file=sys.stderr)
+            if recent(name):
+                # Tek seferlik kesinti: eldeki veri yeterince taze, işi başarısız sayma.
+                print(f"::warning::{name} çekilemedi, eldeki veri kullanılıyor: {e}")
+            else:
+                failed += 1
+                print(f"::error::{name} 36 saattir güncellenemiyor: {e}")
     return 1 if failed else 0
 
 
