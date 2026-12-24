@@ -1,8 +1,8 @@
 {
  "source": "İŞKUR açık iş ilanları",
  "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
- "updatedAt": "2026-12-24T22:45:43+03:00",
- "total": 166,
+ "updatedAt": "2026-12-25T02:21:05+03:00",
+ "total": 161,
  "items": [
   {
    "id": "00009948625",
@@ -1115,16 +1115,6 @@
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=uv8Fhdcr%2fine0zuhuSuBFw%3d%3d"
   },
   {
-   "id": "00009917962",
-   "title": "Muhasebe Elemanı",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-24",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=3SHqUulvhIrvq3QD17ozUg%3d%3d"
-  },
-  {
    "id": "00009917957",
    "title": "Satış Elemanı / Danışmanı",
    "sector": "Özel",
@@ -1163,46 +1153,6 @@
    "district": "Merkez",
    "deadline": "2026-12-31",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=RU1INhW7hvR9inicSjMOew%3d%3d"
-  },
-  {
-   "id": "00009916193",
-   "title": "Döner Ustası",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-24",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=3XBMxdxGOll2qEWN9AEKwg%3d%3d"
-  },
-  {
-   "id": "00009915335",
-   "title": "Pide Ustası",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 2,
-   "district": "Merkez",
-   "deadline": "2026-12-24",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=IaVQpF8yocXAQL%2fEef8dCg%3d%3d"
-  },
-  {
-   "id": "00009914920",
-   "title": "Tır-Çekici Şoförü",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-24",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=jDtj8gDljbhu%2fevtmgFmHg%3d%3d"
-  },
-  {
-   "id": "00009914794",
-   "title": "Diğer Mühendisler",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-24",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=Rsaftz0ojFriYV7PGW%2b98g%3d%3d"
   },
   {
    "id": "00009913711",
