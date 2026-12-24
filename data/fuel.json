@@ -1,12 +1,12 @@
 {
  "source": "Opet (Aksaray); LPG: Petrol Ofisi",
  "sourceUrl": "https://www.opet.com.tr/akaryakit-fiyatlari",
- "updatedAt": "2026-12-23T04:32:32+03:00",
+ "updatedAt": "2026-12-24T04:39:26+03:00",
  "items": [
   {
    "district": "Ağaçören",
    "prices": {
-    "Benzin": 76.96,
+    "Benzin": 79.23,
     "Motorin": 91.17,
     "LPG": 46.59
    }
@@ -14,7 +14,7 @@
   {
    "district": "Eskil",
    "prices": {
-    "Benzin": 76.96,
+    "Benzin": 79.23,
     "Motorin": 91.17,
     "LPG": 46.59
    }
@@ -22,7 +22,7 @@
   {
    "district": "Gülağaç",
    "prices": {
-    "Benzin": 76.96,
+    "Benzin": 79.23,
     "Motorin": 91.16,
     "LPG": 46.59
    }
@@ -30,7 +30,7 @@
   {
    "district": "Güzelyurt",
    "prices": {
-    "Benzin": 76.95,
+    "Benzin": 79.22,
     "Motorin": 91.16,
     "LPG": 46.59
    }
@@ -38,7 +38,7 @@
   {
    "district": "Merkez",
    "prices": {
-    "Benzin": 76.95,
+    "Benzin": 79.22,
     "Motorin": 91.16,
     "LPG": 46.59
    }
@@ -46,7 +46,7 @@
   {
    "district": "Ortaköy",
    "prices": {
-    "Benzin": 76.96,
+    "Benzin": 79.23,
     "Motorin": 91.17,
     "LPG": 46.59
    }
@@ -54,7 +54,7 @@
   {
    "district": "Sarıyahşi",
    "prices": {
-    "Benzin": 76.96,
+    "Benzin": 79.23,
     "Motorin": 91.17,
     "LPG": 46.59
    }
