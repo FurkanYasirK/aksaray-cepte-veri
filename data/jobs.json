@@ -1,8 +1,8 @@
 {
  "source": "İŞKUR açık iş ilanları",
  "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
- "updatedAt": "2026-12-25T02:21:05+03:00",
- "total": 161,
+ "updatedAt": "2026-12-25T17:12:57+03:00",
+ "total": 157,
  "items": [
   {
    "id": "00009948625",
@@ -35,16 +35,6 @@
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=s0FpfH42xQhC8nMtGLo4Ng%3d%3d"
   },
   {
-   "id": "00009948089",
-   "title": "Temizlik Görevlisi",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2027-01-22",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=J%2b14LWaaNoP1rPrFIsuN1Q%3d%3d"
-  },
-  {
    "id": "00009948084",
    "title": "Mimar",
    "sector": "Özel",
@@ -53,16 +43,6 @@
    "district": "Merkez",
    "deadline": "2027-01-22",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=azstaSM5pGbEQ99BNEzWeQ%3d%3d"
-  },
-  {
-   "id": "00009947129",
-   "title": "Temizlik Görevlisi",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2027-01-21",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=%2fWELVbZol63nwshdtLsOIQ%3d%3d"
   },
   {
    "id": "00009947038",
@@ -755,16 +735,6 @@
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=XS5WlM%2brUw92rf8Q1k1icQ%3d%3d"
   },
   {
-   "id": "00009930178",
-   "title": "Akaryakıt Satış Elemanı (Pompacı)",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": null,
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=jXACs0Th9c3qo1I1mUBkbQ%3d%3d"
-  },
-  {
    "id": "00009930169",
    "title": "Tır-Çekici Şoförü",
    "sector": "Özel",
@@ -1273,16 +1243,6 @@
    "district": "Merkez",
    "deadline": "2026-12-31",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=muIOGt24z%2fsjD4ds5c1HeQ%3d%3d"
-  },
-  {
-   "id": "00009906604",
-   "title": "Beden İşçisi (Genel)",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 2,
-   "district": "Merkez",
-   "deadline": "2027-02-14",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=JzHulgKpanZH%2f3%2f3ubdjHw%3d%3d"
   },
   {
    "id": "00009904189",
