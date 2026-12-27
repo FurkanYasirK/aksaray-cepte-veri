@@ -1,8 +1,8 @@
 {
  "source": "İŞKUR açık iş ilanları",
  "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
- "updatedAt": "2026-12-26T16:37:48+03:00",
- "total": 151,
+ "updatedAt": "2026-12-27T16:51:00+03:00",
+ "total": 145,
  "items": [
   {
    "id": "00009948625",
@@ -1013,66 +1013,6 @@
    "district": "Merkez",
    "deadline": "2026-12-30",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=IbfmnkGM%2fdrdECbzwcuFcw%3d%3d"
-  },
-  {
-   "id": "00009919206",
-   "title": "Tornacı",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-26",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=gnY5EulPfQ4CUixzU1CTKQ%3d%3d"
-  },
-  {
-   "id": "00009918137",
-   "title": "Elektrostatik Boya Operatörü",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-26",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=v8%2f0pwYV6u0osRyykVgsNg%3d%3d"
-  },
-  {
-   "id": "00009918128",
-   "title": "Cam Balkon Sistemleri Montajcısı",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-26",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=rane4zM6kVsYWKfG%2bOVAnA%3d%3d"
-  },
-  {
-   "id": "00009918121",
-   "title": "Alüminyum Doğramacı",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-26",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=lN56yZQiZgFYOrJwRgrxhQ%3d%3d"
-  },
-  {
-   "id": "00009918114",
-   "title": "Alüminyum Kompozit Cephe Kaplamacısı",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-26",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=4DKGeJ3CBQuj9aQN9E%2boVA%3d%3d"
-  },
-  {
-   "id": "00009918003",
-   "title": "Korkuluk İmal İşçisi",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-26",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=uv8Fhdcr%2fine0zuhuSuBFw%3d%3d"
   },
   {
    "id": "00009917125",
