@@ -1,9 +1,19 @@
 {
  "source": "İŞKUR açık iş ilanları",
  "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
- "updatedAt": "2026-12-27T16:51:00+03:00",
- "total": 145,
+ "updatedAt": "2026-12-27T21:41:02+03:00",
+ "total": 146,
  "items": [
+  {
+   "id": "00009948979",
+   "title": "Montajcı (Kurgucu)",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-20",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=9DgKGu2X%2bRKCq3J2oYa3kw%3d%3d"
+  },
   {
    "id": "00009948625",
    "title": "Ön Muhasebeci",
