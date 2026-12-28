@@ -1,8 +1,8 @@
 {
  "source": "İŞKUR açık iş ilanları",
  "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
- "updatedAt": "2026-12-28T20:08:23+03:00",
- "total": 136,
+ "updatedAt": "2026-12-29T02:37:08+03:00",
+ "total": 133,
  "items": [
   {
    "id": "00009951172",
@@ -1025,26 +1025,6 @@
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=%2f%2f%2faY1DsFyrIyvz%2b0c0VOA%3d%3d"
   },
   {
-   "id": "00009913398",
-   "title": "Makineci (Dikiş)",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 10,
-   "district": "Merkez",
-   "deadline": "2026-12-28",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=Qx15JL%2bT5gOxPDcE%2fbBx8Q%3d%3d"
-  },
-  {
-   "id": "00009913394",
-   "title": "Ütücü",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 5,
-   "district": "Merkez",
-   "deadline": "2026-12-28",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=MUsewUTMPFNIZDaTkmv6yg%3d%3d"
-  },
-  {
    "id": "00009911812",
    "title": "Forklift Operatörü",
    "sector": "Özel",
@@ -1353,16 +1333,6 @@
    "district": "Merkez",
    "deadline": "2026-12-31",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=cuSBVHnF6faPnnwpzu0liQ%3d%3d"
-  },
-  {
-   "id": "00009840714",
-   "title": "Kaynakçı",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-28",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=T8b%2bLx7tT2owfPCQhHRIRg%3d%3d"
   }
  ]
 }
