@@ -1,9 +1,149 @@
 {
  "source": "İŞKUR açık iş ilanları",
  "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
- "updatedAt": "2026-12-29T18:21:31+03:00",
- "total": 140,
+ "updatedAt": "2026-12-30T17:38:58+03:00",
+ "total": 149,
  "items": [
+  {
+   "id": "00009954132",
+   "title": "Muhabir",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-28",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=8MpxB3rsiMROYjZ%2fthJIIw%3d%3d"
+  },
+  {
+   "id": "00009954126",
+   "title": "Grafiker",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-28",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=xef7DuA0Iy6gdp4HsEayLQ%3d%3d"
+  },
+  {
+   "id": "00009953346",
+   "title": "Ön Muhasebeci",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-27",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=LlT3HV4ptY9RDYKAVAQRug%3d%3d"
+  },
+  {
+   "id": "00009953268",
+   "title": "Beden İşçisi (Genel)",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-27",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=bwYfAjcoWo7o8%2bWvrp46kQ%3d%3d"
+  },
+  {
+   "id": "00009953263",
+   "title": "Mimari Restorasyon Teknikeri",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-28",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=IGoQdTyOREuKiFgn3QoWJg%3d%3d"
+  },
+  {
+   "id": "00009953245",
+   "title": "Izgara Ustası",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-28",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=DwtHhfBhsVpq0ovWv6Z65Q%3d%3d"
+  },
+  {
+   "id": "00009953243",
+   "title": "Servis Elemanı (Garson)",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-28",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=Tek1lzIIJBFOVkrr3ysJAQ%3d%3d"
+  },
+  {
+   "id": "00009953235",
+   "title": "Satış Elemanı / Danışmanı",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-28",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=mon2TKdukDjs617VZpfCsA%3d%3d"
+  },
+  {
+   "id": "00009953231",
+   "title": "Elektrikçi (Genel)",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-27",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=31XHbuSs0DFWQ%2b%2fxYZ8yrQ%3d%3d"
+  },
+  {
+   "id": "00009953226",
+   "title": "Mobilya İmalatçısı/Mobilyacı",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 2,
+   "district": "Merkez",
+   "deadline": "2027-01-28",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=3CUIHnlE10N1IQd0ejSjOg%3d%3d"
+  },
+  {
+   "id": "00009953219",
+   "title": "Sıhhi Tesisatçı",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 2,
+   "district": "Merkez",
+   "deadline": "2027-01-28",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=kPzocgp5MVpKvBzMfGrPEw%3d%3d"
+  },
+  {
+   "id": "00009953148",
+   "title": "Fabrika Satış Temsilcisi",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": null,
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=ajnnH4hGZoMwwfEu91AiXg%3d%3d"
+  },
+  {
+   "id": "00009953089",
+   "title": "Sevkiyat Görevlisi",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-28",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=hbsX%2fVe%2bgzYnaRCxII3ykQ%3d%3d"
+  },
+  {
+   "id": "00009953002",
+   "title": "Jeoloji Mühendisi",
+   "sector": "Özel",
+   "type": "Daimi · Tam Zamanlı",
+   "positions": 1,
+   "district": "Merkez",
+   "deadline": "2027-01-27",
+   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=OH%2bYhQsEhSVnydAcGa3I7g%3d%3d"
+  },
   {
    "id": "00009952947",
    "title": "Elektrik Teknisyeni",
@@ -69,7 +209,7 @@
    "title": "Beden İşçisi (Genel)",
    "sector": "Özel",
    "type": "Daimi · Tam Zamanlı",
-   "positions": 5,
+   "positions": 2,
    "district": "Merkez",
    "deadline": "2027-01-25",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=O1z7h0o1SLuuQp8B%2fLjU9g%3d%3d"
@@ -93,16 +233,6 @@
    "district": "Merkez",
    "deadline": "2027-01-26",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=Bd4VW3HX5LlR22ZXFO6rGA%3d%3d"
-  },
-  {
-   "id": "00009951172",
-   "title": "Genel Alan Temizleme Görevlisi/Meydancı",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2027-01-25",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=1anpXnY4ESPJmgya6L7%2b%2bw%3d%3d"
   },
   {
    "id": "00009951145",
@@ -183,16 +313,6 @@
    "district": "Merkez",
    "deadline": "2027-01-22",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=o%2fehh5q42VJ5jU0%2bJT3NLA%3d%3d"
-  },
-  {
-   "id": "00009948122",
-   "title": "Büro İşçisi",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2026-12-31",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=s0FpfH42xQhC8nMtGLo4Ng%3d%3d"
   },
   {
    "id": "00009948084",
@@ -305,16 +425,6 @@
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=5pLaVHT%2bCfOAvS6h8s%2bbXw%3d%3d"
   },
   {
-   "id": "00009945181",
-   "title": "Sevkiyat Görevlisi",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2027-02-19",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=p%2bHvDEClEZdfQAjXiW2oag%3d%3d"
-  },
-  {
    "id": "00009944836",
    "title": "Beden İşçisi (Genel)",
    "sector": "Özel",
@@ -383,16 +493,6 @@
    "district": "Merkez",
    "deadline": "2027-01-19",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=CDq1%2fM3wbRMD%2bhqkiagzXQ%3d%3d"
-  },
-  {
-   "id": "00009943874",
-   "title": "Diğer Fırıncılar, Pastacılar ve Şekerleme İmalat İşçileri",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": "2027-01-19",
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=GQbHDlaOUpV65xKycNVPnQ%3d%3d"
   },
   {
    "id": "00009943857",
@@ -803,16 +903,6 @@
    "district": "Merkez",
    "deadline": null,
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=u8yY3qWdmkC25pOLuwT60w%3d%3d"
-  },
-  {
-   "id": "00009930118",
-   "title": "Kurye",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": null,
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=H%2bFn869t%2ftyidf0MkldAuw%3d%3d"
   },
   {
    "id": "00009929832",
