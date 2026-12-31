@@ -1,158 +1,84 @@
 {
  "source": "Aksaray Eczacı Odası",
  "sourceUrl": "https://www.aksarayeo.org.tr/nobetci-eczaneler",
- "updatedAt": "2026-12-31T00:25:16+03:00",
- "validFrom": "2026-12-30T08:00:00+03:00",
- "validUntil": "2026-12-31T08:00:00+03:00",
+ "updatedAt": "2026-12-31T16:01:31+03:00",
+ "validFrom": "2026-12-31T08:00:00+03:00",
+ "validUntil": "2027-01-01T08:00:00+03:00",
  "items": [
   {
-   "name": "Mutlu Eczanesi",
+   "name": "Belgin Eczanesi",
    "district": "Merkez",
-   "address": "TAŞPAZAR MAHALLESİ SANCİLİBABA TÜRBESİ İLERİSİ",
-   "phone": "03822135264",
-   "lat": 38.367876,
-   "lon": 34.022456
+   "address": "COĞLAKİ MAH. HASİNE REŞAT KAHRAMAN AİLE SAĞLIĞI MRK.YANI",
+   "phone": "03822135588",
+   "lat": 38.375289,
+   "lon": 34.035906
   },
   {
-   "name": "Nazlıcan Eczanesi",
+   "name": "Mevlana Eczanesi",
    "district": "Merkez",
-   "address": "PAŞACIK MAH. GÜLÜMSE PARK ARKASI FATMA HATUN ANAOKULU KARŞISI",
-   "phone": "05367783130",
-   "lat": 38.357843,
-   "lon": 34.015736
+   "address": "ÖZEL AKSARAY HASTANESİ YANI",
+   "phone": "03822161989",
+   "lat": 38.358001,
+   "lon": 33.979612
   },
   {
-   "name": "Çoban Eczanesi",
+   "name": "Volkan Eczanesi",
    "district": "Merkez",
-   "address": "MESUDE PEREK SAĞLIK OCAĞI KARŞISI",
-   "phone": "03822138008",
-   "lat": 38.376362,
-   "lon": 34.026042
+   "address": "ESKİ DEVLET HASTANESİ ARKASI",
+   "phone": "",
+   "lat": 38.395292,
+   "lon": 34.023206
   },
   {
-   "name": "Yeni Ağaören Eczanesi",
+   "name": "Sağlık Eczanesi",
    "district": "Ağaçören",
-   "address": "ZAFER MAH.ANKARA CAD.NO: 68 /A",
-   "phone": "03823312323",
-   "lat": 38.87073,
-   "lon": 33.914463
+   "address": "ZAFER MAH.ANKARA CAD.NO:23",
+   "phone": "03823313165",
+   "lat": 38.870136,
+   "lon": 33.914716
   },
   {
-   "name": "Nur Eczanesi",
+   "name": "Mehmet Sevgı Eczanesi",
    "district": "Eskil",
-   "address": "MERKEZ MAH.SEHIT RECEP BOZDAG CAD.NO:14 ESKIL AKSARAY",
-   "phone": "03824115133",
-   "lat": 38.401834,
-   "lon": 33.411678
+   "address": "Merkez Mah. Aksaray Cad. No:34/A ESKIL/AKSARAY",
+   "phone": "03824114455",
+   "lat": 38.401854,
+   "lon": 33.412522
   },
   {
-   "name": "Cıhan Eczanesi",
+   "name": "Toprak Eczanesi",
    "district": "Gülağaç",
-   "address": "MEYDAN MAH.HÜRRIYET CAD.NO:8 GÜLAGAÇ AKSARAY",
-   "phone": "03824313081",
-   "lat": 38.393317,
-   "lon": 34.346167
+   "address": "MEYDAN MAH.HÜRRIYET CAD.NO:11/C GÜLAGAÇ AKSARAY",
+   "phone": "03824312155",
+   "lat": 38.393167,
+   "lon": 34.345863
   },
   {
-   "name": "Güzelyurt Eczanesi",
+   "name": "Kara Eczanesi",
    "district": "Güzelyurt",
-   "address": "AKSARAY GÜZELYURT ILÇESI YENI MAH.VALI SEBATI BUYURAN CAD.NO.36 AKSARAY/GÜZELYURT",
-   "phone": "03824512676",
-   "lat": 38.271784,
-   "lon": 34.373882
+   "address": "Yukarı Mah. Prof. Dr. Necdet Sağlam Cad. No:28/B",
+   "phone": "05528120973",
+   "lat": 38.277921,
+   "lon": 34.369584
   },
   {
-   "name": "Murat Eczanesi",
+   "name": "Sıfa Eczanesi",
    "district": "Ortaköy",
-   "address": "ZAFER MAH.KIRSEHIR CAD.NO:223 IHSAN ÖZMEN BUL.ORTAKÖYAKSARAY",
-   "phone": "03823515372",
-   "lat": 38.737143,
-   "lon": 34.039422
+   "address": "ZAFER MAH.KIRSEHIR CAD.NO:101 ORTAKÖY AKSARAY",
+   "phone": "03823515476",
+   "lat": 38.738357,
+   "lon": 34.04244
   },
   {
-   "name": "Bızım Eczanesi",
+   "name": "Eylül Eczanesi",
    "district": "Sultanhanı",
-   "address": "SAAT KULESİ YANI YENİ AİLE SAĞLIĞI MERKEZİ KARŞISI",
-   "phone": "05469223016",
-   "lat": 38.245156,
-   "lon": 33.542803
+   "address": "KOYUNCU MAH.HASTANE CAD. NO:3",
+   "phone": "03822422051",
+   "lat": 38.247183,
+   "lon": 33.548737
   }
  ],
  "days": {
-  "2026-12-30": [
-   {
-    "name": "Mutlu Eczanesi",
-    "district": "Merkez",
-    "address": "TAŞPAZAR MAHALLESİ SANCİLİBABA TÜRBESİ İLERİSİ",
-    "phone": "03822135264",
-    "lat": 38.367876,
-    "lon": 34.022456
-   },
-   {
-    "name": "Nazlıcan Eczanesi",
-    "district": "Merkez",
-    "address": "PAŞACIK MAH. GÜLÜMSE PARK ARKASI FATMA HATUN ANAOKULU KARŞISI",
-    "phone": "05367783130",
-    "lat": 38.357843,
-    "lon": 34.015736
-   },
-   {
-    "name": "Çoban Eczanesi",
-    "district": "Merkez",
-    "address": "MESUDE PEREK SAĞLIK OCAĞI KARŞISI",
-    "phone": "03822138008",
-    "lat": 38.376362,
-    "lon": 34.026042
-   },
-   {
-    "name": "Yeni Ağaören Eczanesi",
-    "district": "Ağaçören",
-    "address": "ZAFER MAH.ANKARA CAD.NO: 68 /A",
-    "phone": "03823312323",
-    "lat": 38.87073,
-    "lon": 33.914463
-   },
-   {
-    "name": "Nur Eczanesi",
-    "district": "Eskil",
-    "address": "MERKEZ MAH.SEHIT RECEP BOZDAG CAD.NO:14 ESKIL AKSARAY",
-    "phone": "03824115133",
-    "lat": 38.401834,
-    "lon": 33.411678
-   },
-   {
-    "name": "Cıhan Eczanesi",
-    "district": "Gülağaç",
-    "address": "MEYDAN MAH.HÜRRIYET CAD.NO:8 GÜLAGAÇ AKSARAY",
-    "phone": "03824313081",
-    "lat": 38.393317,
-    "lon": 34.346167
-   },
-   {
-    "name": "Güzelyurt Eczanesi",
-    "district": "Güzelyurt",
-    "address": "AKSARAY GÜZELYURT ILÇESI YENI MAH.VALI SEBATI BUYURAN CAD.NO.36 AKSARAY/GÜZELYURT",
-    "phone": "03824512676",
-    "lat": 38.271784,
-    "lon": 34.373882
-   },
-   {
-    "name": "Murat Eczanesi",
-    "district": "Ortaköy",
-    "address": "ZAFER MAH.KIRSEHIR CAD.NO:223 IHSAN ÖZMEN BUL.ORTAKÖYAKSARAY",
-    "phone": "03823515372",
-    "lat": 38.737143,
-    "lon": 34.039422
-   },
-   {
-    "name": "Bızım Eczanesi",
-    "district": "Sultanhanı",
-    "address": "SAAT KULESİ YANI YENİ AİLE SAĞLIĞI MERKEZİ KARŞISI",
-    "phone": "05469223016",
-    "lat": 38.245156,
-    "lon": 33.542803
-   }
-  ],
   "2026-12-31": [
    {
     "name": "Belgin Eczanesi",
@@ -399,6 +325,56 @@
     "phone": "03823512010",
     "lat": 38.755133,
     "lon": 34.070235
+   }
+  ],
+  "2027-01-04": [
+   {
+    "name": "Duygu Eczanesi",
+    "district": "Merkez",
+    "address": "AKSARAY EĞT.ARAŞ.HASTANESİ YENİ BİNA KARŞISI",
+    "phone": "05321339790",
+    "lat": 38.371008,
+    "lon": 33.981865
+   },
+   {
+    "name": "Kaymak Eczanesi",
+    "district": "Merkez",
+    "address": "KURŞUNLU CAMİ ARKASI MAVİ ÇARŞI YANI",
+    "phone": "03822131355",
+    "lat": 38.369568,
+    "lon": 34.026971
+   },
+   {
+    "name": "Çiğdem Eczanesi",
+    "district": "Merkez",
+    "address": "MESUDE PEREK ASM KARŞISI.SEMT POLİKLİNİĞİ YANI",
+    "phone": "03822126668",
+    "lat": 38.376684,
+    "lon": 34.025732
+   },
+   {
+    "name": "Eyüp Sultan Eczanesi",
+    "district": "Eskil",
+    "address": "ESKİL DEVLET HASTANESİ KARŞISI",
+    "phone": "03824114208",
+    "lat": 38.393692,
+    "lon": 33.419805
+   },
+   {
+    "name": "Kara Eczanesi",
+    "district": "Güzelyurt",
+    "address": "Yukarı Mah. Prof. Dr. Necdet Sağlam Cad. No:28/B",
+    "phone": "05528120973",
+    "lat": 38.277921,
+    "lon": 34.369584
+   },
+   {
+    "name": "Yıldırım Eczanesi",
+    "district": "Ortaköy",
+    "address": "ZAFER MAH.2.KIRŞEHİR SOKAK NO : 3/A",
+    "phone": "03823515352",
+    "lat": 38.737048,
+    "lon": 34.039615
    }
   ]
  }
