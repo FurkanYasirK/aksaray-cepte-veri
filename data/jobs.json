@@ -1,8 +1,8 @@
 {
  "source": "İŞKUR açık iş ilanları",
  "sourceUrl": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanAra.aspx",
- "updatedAt": "2027-01-01T18:16:46+03:00",
- "total": 132,
+ "updatedAt": "2027-01-02T00:07:50+03:00",
+ "total": 128,
  "items": [
   {
    "id": "00009955481",
@@ -1015,16 +1015,6 @@
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=SeTPIkThbzde5pwE7Fzw8g%3d%3d"
   },
   {
-   "id": "00009927134",
-   "title": "Forklift Operatörü",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": null,
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=8FStIjVQNoa2gjlXWV1KYQ%3d%3d"
-  },
-  {
    "id": "00009926667",
    "title": "Pazarlamacı",
    "sector": "Özel",
@@ -1043,36 +1033,6 @@
    "district": "Merkez",
    "deadline": "2027-01-22",
    "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=vGc86ULcVp6yV%2f9Qvixuwg%3d%3d"
-  },
-  {
-   "id": "00009926134",
-   "title": "Mutfak Görevlisi",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": null,
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=UH5D0Dlr7sn%2fplV9O5YDkg%3d%3d"
-  },
-  {
-   "id": "00009925975",
-   "title": "Mekaniker-Fabrika Bakımı",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": null,
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=I81hHGWDbqp9%2bqCJz51wbg%3d%3d"
-  },
-  {
-   "id": "00009924830",
-   "title": "Reyon Görevlisi",
-   "sector": "Özel",
-   "type": "Daimi · Tam Zamanlı",
-   "positions": 1,
-   "district": "Merkez",
-   "deadline": null,
-   "url": "https://esube.iskur.gov.tr/Istihdam/AcikIsIlanDetay.aspx?uiID=%2b4VIZ9W0CdmdQaJKkQkCow%3d%3d"
   },
   {
    "id": "00009923274",
